@@ -103,7 +103,7 @@ function clear(over: Partial<ClearInputs> = {}) {
 }
 const codes = (d: { blockers: { code: string }[] }) => [...new Set(d.blockers.map((b) => b.code))];
 
-test("parity vector: the idempotency key of (bloom-witness/1, issuer FIA2…, settlement, pay_001) is 91ddabeb…4636, as Scout Match and Bloom Gate compute it", () => {
+test("parity vector: the idempotency key of (bloom-witness/1, issuer FIA2…, settlement, pay_001) is 91ddabeb…4636, as Bloom Scout and Bloom Gate compute it", () => {
   assert.equal(witnessKey("FIA2XyB-Ftc2hEAu57kkCE1IAIJYVVto28CcTYhENqk", "settlement", "pay_001"), "91ddabebe9355e2467a03ec887354ac3bd187ded0cd0c6d58895b77cf7d74636");
 });
 

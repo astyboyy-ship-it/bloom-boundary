@@ -19,7 +19,7 @@ const def = (name: string, scopes: string[], description = `${name} does one thi
 const pin = (d: ReturnType<typeof def>) => ({ name: d.name, digest: hashOf(d), scopes: d._meta["ai.bloom/scopes"] });
 const TOOLS = [def("job_status", ["quote:read"]), def("quote", ["quote:read"]), def("run_inference", ["inference:run"])];
 
-/** A bloom-agent-intent/1 record as Scout Match writes it, hashed with the kit's own canonical JSON. */
+/** A bloom-agent-intent/1 record as Bloom Scout writes it, hashed with the kit's own canonical JSON. */
 function intentOf(over: Record<string, unknown> = {}): Record<string, unknown> {
   const body = {
     schema: "bloom-agent-intent/1",
@@ -51,7 +51,7 @@ function workspace() {
   return { home, root, run, put, key, publicKey };
 }
 
-test("intent hash test vector: the kit's canonical JSON gives e2cd0d08…265a, as Scout Match (Exchange's canonicalize) and Bloom Gate do", () => {
+test("intent hash test vector: the kit's canonical JSON gives e2cd0d08…265a, as Bloom Scout (Exchange's canonicalize) and Bloom Gate do", () => {
   const body = { schema: "bloom-agent-intent/1", agentId: "vector.sellers.example", name: 'vector ☃ "q"', sourceUri: "file:vector.agent-card.json", sourceKind: "a2a-card", endpoint: "https://vector.sellers.example/a2a", capabilities: ["run_inference"], tools: [{ name: "run_inference", digest: "ab".repeat(32), scopes: ["inference:run"] }], constraints: { maxSpendUsd: 0.06, maxLatencyMs: 800, allowedScopes: ["inference:run", "quote:read"] }, ed25519PublicKey: "FIA2XyB-Ftc2hEAu57kkCE1IAIJYVVto28CcTYhENqk" };
   assert.equal(hashOf(body), "e2cd0d08e82588211977d6dd3cbc0547cdd6616dd8c08cc977dccec1c612265a");
 });

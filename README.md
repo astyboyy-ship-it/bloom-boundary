@@ -2,7 +2,7 @@
 
 **Bloom** · [Gate](https://github.com/astyboyy-ship-it/bloom-gate) · [Boundary](https://github.com/astyboyy-ship-it/bloom-boundary) · [Harness](https://github.com/astyboyy-ship-it/bloom-harness) · [Exchange](https://github.com/astyboyy-ship-it/bloom-exchange) · [Scout Match](https://github.com/astyboyy-ship-it/bloom-scout-match) · [Run the chain](https://github.com/astyboyy-ship-it/bloom-scout/blob/main/TESTING.md#the-black-box-chain-without-npm-install) · [Where it broke?](https://github.com/astyboyy-ship-it/bloom-boundary/issues/new?title=Where%20it%20broke%3A%20&body=Command%3A%0A%0ALast%20lines%20of%20output%3A%0A%0AOS%20and%20Node%20version%3A%0A)
 
-**Run the whole chain in under a minute, no npm install** (Node 22.18+, git):
+**Run the whole chain with no npm install** (Node 22.18+, git; measured at 19–40 s on a Windows laptop):
 
 ```sh
 mkdir bloom-chain && cd bloom-chain
@@ -13,7 +13,7 @@ git clone --depth 1 https://github.com/astyboyy-ship-it/bloom-gate
 cd bloom-scout && node scripts/black-box-demo.ts   # ends: All 19 checked outcomes as asserted.
 ```
 
-Bloom Boundary locks what an agent may use, and decides from signed evidence whether to pay:
+Bloom Boundary signs what an agent may use, re-checks it for drift, and decides from signed evidence whether to pay:
 - **Posture:** `check`, `packet` and `diff` read a workspace's MCP, hook, permission and policy files, map each
   tool's capabilities, sign the result, and catch drift against that signed lock (`DRIFT_ADDED`).
 - **Intent locks:** `--intent` pins a qualified counterparty's key, constraints and tools; a changed tool is
@@ -32,7 +32,7 @@ Local adversarial tests for the Bloom engines. Every case runs the same input tw
 
 The run stays on your machine: no network calls, no API keys, nothing to install in the kit itself.
 
-## Quickstart (about 2 minutes)
+## Quickstart
 
 You need **Node 22.18 or newer** (it runs the kit's TypeScript directly), **git 2.x**, and the engine checkouts
 beside this kit:
@@ -206,7 +206,7 @@ Read a scenario file before you run it, as you would a test.
     neither names a network module.
   - A proof command you write in a `gate.session` case is your own code, and the traps do not cover it.
 - **No keys.** Receipts are signed with fixed public test seeds (`src/scenarios/fixtures.ts`) that sign only
-  synthetic data. The kit reads no key or secret from your machine.
+  synthetic data. The scenario runs read no key or secret from your machine.
 - **No machine paths.** In everything a run prints or writes, paths to the checkouts, temp folders and your home
   folder become `<kit>`, `<gate>`, `<exchange>`, `<repo>`, `<tmp>` and `<home>`. The one exception is an
   "environment not ready" message, which names the folder it looked in so you can fix it.
@@ -243,7 +243,7 @@ What it covers:
 - Every output passes a leak firewall first.
 
 **Locking a boundary to one counterparty agent.** `--intent <qualified-intent.json>` takes the record
-[Bloom Scout Match](https://github.com/astyboyy-ship-it/bloom-scout)'s `discover` writes for the agent it qualified,
+[Bloom Scout](https://github.com/astyboyy-ship-it/bloom-scout)'s `discover` writes for the agent it qualified,
 and signs its hash, key, constraints and pinned MCP tools into the proof:
 - **On re-check:** `diff --baseline <lock> --intent <its current intent>` blocks a tool that was not pinned
   (`DRIFT_ADDED`), a pinned tool asking for more scopes (`DRIFT_WIDENED`), or one whose definition changed
@@ -266,7 +266,7 @@ On top of a locked boundary, without changing it:
   decision (CLEARED, UNPROVEN or INVALID, with blocker codes) and a memo a person reads in thirty seconds.
 
 No model is asked anything. Formats, rules and limits: [docs/authority.md](docs/authority.md). To see the whole
-chain run, from discovery to whether to pay, with ten attacks, use Bloom Scout Match's two demos; the clone commands
+chain run, from discovery to whether to pay, with ten attacks, use Bloom Scout's two demos; the clone commands
 are in its [TESTING.md](https://github.com/astyboyy-ship-it/bloom-scout/blob/main/TESTING.md).
 
 ## Known gap
@@ -289,7 +289,7 @@ engine. If Shield starts catching it, the verdict becomes `GAP_CLOSED`.
 ## For maintainers
 
 ```sh
-npm test            # node --test: unit tests, the zero-network source scan, and end-to-end CLI runs (1 to 2 minutes)
+npm test            # node --test: unit tests, the zero-network source scan, and end-to-end CLI runs
 npm run typecheck   # tsc from ../bloom-exchange/node_modules, against the engines' real types
 ```
 

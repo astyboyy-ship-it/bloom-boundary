@@ -2,7 +2,7 @@
   "name": "bloom-boundary",
   "version": "0.1.0",
   "private": true,
-  "description": "Local adversarial boundary tests: what an ungated pipeline lets through versus what the real Bloom Gate and Bloom Exchange engines stop. Offline, no keys, no dependencies.",
+  "description": "Local adversarial boundary tests: what an ungated pipeline lets through versus what the real Bloom Gate and Bloom Exchange engines stop. Offline, no API keys, no dependencies.",
   "type": "module",
   "bin": {
     "bloom-boundary": "bin/boundary.mjs"

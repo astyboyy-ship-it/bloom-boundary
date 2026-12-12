@@ -4,7 +4,7 @@ import type { Change, Finding, IntentLock } from "./model.ts";
 import { HEX64, hashOf, isPublicKey } from "./proof.ts";
 
 /**
- * The intent lock. `--intent <qualified-intent.json>` binds the boundary to one counterparty, as Bloom Scout Match
+ * The intent lock. `--intent <qualified-intent.json>` binds the boundary to one counterparty, as Bloom Scout
  * qualified it (a bloom-agent-intent/1 record): its intent hash, its Ed25519 key, its endpoint, its constraints, and
  * the MCP tools it pinned, each by the SHA-256 of its definition. The lock is a block inside the signed proof, not a
  * new artifact, so the proof's digest is the boundary hash Bloom Gate chains.

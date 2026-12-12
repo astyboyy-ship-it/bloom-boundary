@@ -274,7 +274,7 @@ test("a .env file tracked by git is critical, still without opening it; a malfor
   assert.match(v.stdout, /NOT VERIFIED/);
 });
 
-test("nothing in a scanned checkout runs: a repository's own core.fsmonitor command is never executed", (t) => {
+test("a scanned checkout's own core.fsmonitor command is never executed", (t) => {
   const w = setup(SAFE);
   const git = (...a: string[]) => spawnSync("git", ["-C", w.root, ...a], { encoding: "utf8" });
   git("init", "-q");

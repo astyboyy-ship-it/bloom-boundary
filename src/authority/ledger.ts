@@ -9,8 +9,10 @@ import { hashOf, verifySignature } from "../posture/proof.ts";
  * - **A conflicting repeat never overwrites:** same key, another payload. It is appended as a flagged
  *   IDEMPOTENCY_CONFLICT record that points at the first one, or refused when the caller says so (an operator's
  *   own lease request).
- * - **Tampering is detected:** each record hashes the one before it, and its own payload and key are recomputed on
- *   every read, so an edited, reordered or removed line fails the whole ledger (CHAIN_BROKEN).
+ * - **Some tampering is detected:** each record hashes the one before it, and its own payload and key are recomputed
+ *   on every read. An edited, reordered or removed line fails the whole ledger (CHAIN_BROKEN) unless the hashes from
+ *   it on are recomputed, which needs no key; an edited or forged payload fails even then, at its digest or
+ *   signature. Lines dropped from the end are not detected.
  * - **Writes are all or nothing:** every write goes through a temporary file and a rename, so a crash leaves the old
  *   ledger or the new one, never a torn line.
  */

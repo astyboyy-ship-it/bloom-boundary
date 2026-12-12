@@ -1,17 +1,17 @@
 # Authority: leases, witnesses and the clearing decision
 
-The black-box chain (an intent from Bloom Scout Match, a boundary locked to it, a Bloom Gate attestation of the
-final tree) proves what happened inside. This layer adds three things on top, without changing any artifact of
-the chain:
+The black-box chain (an intent from Bloom Scout, a boundary locked to it, a Bloom Gate attestation of the final
+tree) records, under signatures, what happened inside. This layer adds three things on top, without changing any
+artifact of the chain:
 
 - **Leases.** Authority handed down from a lock, only ever narrower.
 - **Witnesses.** What the outside world observed (a payment, a tool call, an independent check), each signed by
-  whoever observed it, in an append-only ledger.
+  its issuer's key, pinned for its kind, in an append-only ledger.
 - **The clearing decision.** Whether to pay: the chain, the lease and the witnesses, checked together by one
   deterministic rule. The output is a JSON decision for machines and a short memo for people.
 
-Nothing here reads a prompt, a transcript or model output. Every input is a file with a hash and a signature, a
-ledger, or the clock you pass (`--now`).
+Nothing here reads a prompt, a transcript or model output. Every input is a hashed file (all but the intent also
+signed), a ledger, a key you pin, or the clock you pass (`--now`).
 
 ```sh
 B="node bloom-boundary/bin/boundary.mjs"
@@ -44,7 +44,7 @@ An idempotency key is the hash of a namespace and an event's identity, never of 
 The identity leaves out the amount and the anchor on purpose. The same payment reference with another amount, or
 used for a second deal, collides and is a conflict. Test vector: `{ns: "bloom-witness/1", issuer:
 "FIA2XyB-Ftc2hEAu57kkCE1IAIJYVVto28CcTYhENqk", kind: "settlement", ref: "pay_001"}` hashes to
-`91ddabebe9355e2467a03ec887354ac3bd187ded0cd0c6d58895b77cf7d74636` in Scout Match, this kit and Bloom Gate.
+`91ddabebe9355e2467a03ec887354ac3bd187ded0cd0c6d58895b77cf7d74636` in Bloom Scout, this kit and Bloom Gate.
 
 ## Leases
 
@@ -94,8 +94,9 @@ and its own `hash`.
 
 **Reading checks everything again:** the chain, each payload's digest and its Ed25519 signature (under its own
 domain and its signer's or issuer's key), each key recomputed from its payload, and that a conflict points at an
-earlier, different payload. An edited, reordered or removed line fails the whole ledger as `CHAIN_BROKEN`, and so
-does a statement forged with every hash recomputed, since its signature no longer verifies.
+earlier, different payload. An edited, reordered or removed line fails the whole ledger as `CHAIN_BROKEN` unless
+the hashes from that line on are recomputed, which needs no key; an edited or forged payload fails even then, at its
+digest or its signature. Lines dropped from the end are not detected.
 
 **Appending is atomic.** It writes a temporary file and renames it, so a crash leaves the old ledger or the new one,
 never a torn line.
@@ -106,7 +107,7 @@ One ledger can hold many deals. That is what catches one payment reference used 
 
 ## Witnesses
 
-A statement (`bloom-witness/1`) is signed by whoever observed the event:
+A statement (`bloom-witness/1`) is signed by its issuer's key:
 
 ```json
 { "schema": "bloom-witness/1", "kind": "settlement", "ref": "pay_001",
@@ -125,10 +126,11 @@ A statement (`bloom-witness/1`) is signed by whoever observed the event:
 same trust rule as `clear`. A statement is refused, and never claims an idempotency key, when:
 - its signature fails;
 - its issuer is not trusted for its kind (the table above);
-- it is a settlement or a check that the counterparty signed itself: a payee cannot witness its own payment.
+- it is a settlement or a check that the counterparty signed itself (with `--intent`): a payee cannot witness its
+  own payment.
 
 A forged first delivery therefore cannot turn the real one into a conflict, and a statement `witness add` records
-is never one `clear` would call untrusted for the same keys.
+with `--intent` is never one `clear` would call untrusted for the same keys.
 
 | Outcome | Meaning |
 |---|---|
@@ -149,7 +151,9 @@ decimals is refused.
 - **The Gate attestation:** its digest, its Ed25519 signature under `BLOOM-GATE-ATTESTATION-v1`, its pinned signer,
   and its black-box chain, which must name this intent and this boundary.
 - **The lease:** issued under the lock now in force, inside its bounds, and in force at `--now`.
-- **The ledger:** its whole chain.
+- **The ledger:** its whole chain. Lines dropped from the end, or dropped with the later hashes recomputed, still
+  pass, so dropping a conflicting delivery, a failed check or a settlement that takes the total over the cap can turn
+  UNPROVEN into CLEARED.
 
 **Correlating the witnesses.** Each statement anchored to this chain is checked by the first rule that fails:
 its signature, its anchor kind, its issuer's trust, the lease window at `observed_at`, then the rule for its kind.
@@ -214,8 +218,9 @@ paying.
 - **Calls are not checked one by one.** A lease is checked when it is issued, when `clear` runs, and against the tool
   receipts the counterparty signs; a call with no receipt is not seen. Blocking each call as it happens is a
   runtime's job (Bloom Harness), and is not built here.
-- **The ledger detects tampering, it does not prevent it.** A rewritten ledger fails its chain, or its statements fail
-  their own signatures, and the decision is INVALID. Keep a copy where the agent cannot write.
+- **The ledger detects some tampering and prevents none.** An edited or forged payload fails its own digest or
+  signature, and the decision is INVALID. Lines dropped from the end, or dropped with the later hashes recomputed,
+  are not detected. Keep a copy where the agent cannot write.
 - **Writers take turns.** A lock directory beside the ledger (`<ledger>.lock`) serializes appends, so concurrent
   `witness add` runs never lose one another's records. A lock left by a process that died is broken after 30 seconds.
   A writer that waits more than 10 seconds gives up and says `LEDGER_BUSY`, not `CHAIN_BROKEN`: nothing was misread,

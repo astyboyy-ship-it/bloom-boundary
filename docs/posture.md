@@ -145,7 +145,7 @@ An approval may also carry `expires`. `check` prints the exact approval stanza f
 ### The intent lock (`--intent`)
 
 `--intent <qualified-intent.json>` locks the boundary to one counterparty agent, as `scout-match discover` (Bloom
-Scout Match) qualified it: a `bloom-agent-intent/1` record with its intent hash, Ed25519 key, endpoint,
+Scout) qualified it: a `bloom-agent-intent/1` record with its intent hash, Ed25519 key, endpoint,
 constraints and the MCP tools it pins, each by the SHA-256 of its definition. The kit recomputes the intent hash
 (the same canonical JSON as every Bloom digest) and refuses an intent that was edited, malformed or has no key
 (exit 2). The lock goes into the posture and the signed proof as `intent`; a proof made without `--intent` has no
@@ -222,9 +222,9 @@ key you did not pin proves only that someone with that key signed it.
 
 - **No egress:** network traps are armed for the whole run, and the proof records the count of attempts.
   `git` runs locally for the commit, a dirty flag and tracked `.env` files.
-- **Nothing in the scanned workspace runs:** no MCP server, hook or helper is started. `git` runs with
-  `core.fsmonitor` forced off, so a repository's own `.git/config` cannot name a command for it. A workspace
-  config file that links outside the workspace is not followed.
+- **No MCP server, hook or helper is started.** `git` runs with `core.fsmonitor` forced off, but `git status` can
+  still run a filter command that the repository's own `.git/config` names. A workspace config file that links
+  outside the workspace is not followed.
 - **Redaction:** machine paths become `<HOME>` and `<REPO_ROOT>`, after Windows short names are expanded.
   Remote servers appear by host, commands by program name, and definitions by digest.
 - **Leak firewall:** every output is scanned before it is printed or written. The scan covers credential shapes,
