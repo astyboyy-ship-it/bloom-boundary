@@ -5,7 +5,7 @@ authority. This kit attacks those claims with synthetic cases and shows side by 
 would accept and what the real engine stops. It also checks a workspace's own agent setup (the posture check).
 
 You need Node 22.18 or newer and git. There are no API keys and nothing to install in the kit, and nothing leaves
-your machine (the only network step is cloning). Allow about 10 minutes.
+your machine (the only network step is cloning).
 
 ## 1. Get it
 
