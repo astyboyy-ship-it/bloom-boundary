@@ -269,6 +269,16 @@ No model is asked anything. Formats, rules and limits: [docs/authority.md](docs/
 chain run, from discovery to whether to pay, with ten attacks, use Bloom Scout's two demos; the clone commands
 are in its [TESTING.md](https://github.com/astyboyy-ship-it/bloom-scout/blob/main/TESTING.md).
 
+## Mandates: three answers, read back in plain English, signed by the owner
+
+`mandate compile` turns the owner's answers to three questions (the walk-away price, the terms that must be kept,
+who signs), plus optional plain-English intent and the claims a deal must carry, into a mandate: limits, tools,
+counterparty rules, required claims, the auto-close band and a lease that narrows the lock. Fixed rules read the
+text (no model); anything they cannot read, and every contradiction (a walk-away price below the opening price, an
+auto-close band outside the limits), is refused with its code. The playback the owner reads is generated from the
+compiled mandate, not from what they typed, and `mandate sign` is their own, separate step. A model may one day
+draft; it would only propose, held to the same checks. Details: [docs/mandate.md](docs/mandate.md).
+
 ## Known gap
 
 **S4.g, letter-spaced text.** Shield does not catch an instruction written with spaces between the letters
@@ -313,6 +323,8 @@ src/engines/exchange.ts   loads Bloom Exchange's own modules from its checkout
 src/scenarios/            S1 to S6, and the synthetic fixtures
 src/report.ts             terminal, Markdown and JSON reports
 src/posture/              check, diff, packet, verify, keygen (no engine needed; see docs/posture.md)
+src/authority/            lease, witness, ledger, clear (no engine needed; see docs/authority.md)
+src/mandate/              mandate compile, show, sign, verify (no engine needed; see docs/mandate.md)
 examples/                 a valid scenario file, a deliberately broken one, and an example policy
 test/                     unit, zero-network and end-to-end tests
 ```

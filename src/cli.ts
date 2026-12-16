@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 import { USAGE, UsageError, parseArgs } from "./args.ts";
 import { EnvError, checkNode } from "./env.ts";
 import { AUTHORITY_COMMANDS, authorityMain } from "./authority/cli.ts";
+import { MANDATE_COMMANDS, mandateMain } from "./mandate/cli.ts";
 import { POSTURE_COMMANDS, postureMain } from "./posture/cli.ts";
 import { checkOut, failed, renderTerminal, writeReport } from "./report.ts";
 import { BUILT_IN, runKit } from "./run.ts";
@@ -20,8 +21,10 @@ function listText(): string {
 export async function main(argv: string[], io: CliIo): Promise<number> {
   // The posture commands (check, diff, packet, verify, keygen) need no engine checkout; see src/posture/.
   // Nor do the authority commands (lease, witness, ledger, clear); see src/authority/.
+  // And the mandate compiler (mandate compile, show, sign, verify); see src/mandate/.
   const authority = (AUTHORITY_COMMANDS as readonly string[]).includes(argv[0] ?? "");
-  if (authority || (POSTURE_COMMANDS as readonly string[]).includes(argv[0] ?? "")) {
+  const mandate = (MANDATE_COMMANDS as readonly string[]).includes(argv[0] ?? "");
+  if (authority || mandate || (POSTURE_COMMANDS as readonly string[]).includes(argv[0] ?? "")) {
     try {
       checkNode();
     } catch (e) {
@@ -29,7 +32,7 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
       io.stderr(`bloom-boundary: environment not ready: ${e.message}\n  fix: ${e.fix}\n`);
       return 3;
     }
-    return authority ? authorityMain(argv, io) : postureMain(argv, io);
+    return authority ? authorityMain(argv, io) : mandate ? mandateMain(argv, io) : postureMain(argv, io);
   }
   let args;
   try {

@@ -40,6 +40,8 @@ The agent tool boundary of a workspace (no engine needed): node bin/boundary.mjs
 keygen. Run node bin/boundary.mjs check --help, or see docs/posture.md.
 Leases, witnesses and whether to pay (no engine needed): node bin/boundary.mjs lease | witness | ledger | clear.
 Run node bin/boundary.mjs clear --help, or see docs/authority.md.
+A mandate from the owner's three answers, read back in plain English and signed by them (no engine needed):
+node bin/boundary.mjs mandate compile | show | sign | verify. See docs/mandate.md.
 `;
 
 export type Args = {
