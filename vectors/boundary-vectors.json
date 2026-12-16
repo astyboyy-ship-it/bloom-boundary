@@ -5,7 +5,7 @@
   "checker": {
     "name": "bloom.boundary.posture",
     "version": "1.0.0",
-    "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+    "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
   },
   "context": {
     "postureTrust": [
@@ -310,7 +310,7 @@
         "checker": {
           "name": "bloom.boundary.posture",
           "version": "1.0.0",
-          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+          "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
         },
         "checks": [
           {
@@ -352,8 +352,8 @@
         "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
         "at": "2026-12-01T11:00:00.000Z",
         "prev": "0000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "7798ae81df22e4c2ef10c96d16435108054eb30f6a0a1b0b502d5017facd0629",
-        "signature": "3gkFKieklnVOeH-O1SJWvL3crOo1gDKHMgWwg8jvuXRUsF4ZU0lM4HANmivLvOw_rPE_5rp1TsWI2Xqi79sFDA"
+        "hash": "e5dff12fb4a1baf3280b12b6290f95f1b5462a6c304739aaa44c22b919116791",
+        "signature": "NZJttMzdetb2GWcPJUn2nBSvPGiGHena8WeH-L4_7Py1DMoNAYCUuJRczkrL3MkQEvtelGizojY0lGxKRguyAw"
       },
       "expect": "ADMITTED"
     },
@@ -651,7 +651,7 @@
         "checker": {
           "name": "bloom.boundary.posture",
           "version": "1.0.0",
-          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+          "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
         },
         "checks": [
           {
@@ -693,8 +693,8 @@
         "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
         "at": "2026-12-01T11:01:00.000Z",
         "prev": "0000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "2dfd1382486f3c7ca56e0d931a5b423ae9e7981ecb217ffc335acaac368b467d",
-        "signature": "77syRAiDHZtyIECckO1LNTo56vzke_Js9NSC2tMyCm1_n145RtExgqUx_bOqBtjWE_9ovZljEjPvXWjGNUm6AQ"
+        "hash": "a06a81cde79233ccd8a758a706821ceb8f6e18c8918f0af0e65558f7fe57428a",
+        "signature": "mJlRBQ6PGy6nJkD59jokB28ZmdlINbxt4iSC0rkE1INmqFslfp9-B50qD_FXYKsTwGNxOGk0s_nna7SN4WqIAQ"
       },
       "expect": "ADMITTED"
     },
@@ -1083,7 +1083,7 @@
         "checker": {
           "name": "bloom.boundary.posture",
           "version": "1.0.0",
-          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+          "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
         },
         "checks": [
           {
@@ -1125,8 +1125,8 @@
         "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
         "at": "2026-12-01T11:02:00.000Z",
         "prev": "0000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "383f7e0223fa254a6ae88944b73256edc84608bf4919fb1aa42480d208ce90c1",
-        "signature": "TQowZnH2QpnLvvE07CFii5mujbEMFXQuubZGGewtLk4htPnTFGy5Fg5eNfJQLNfYDnE1YBOZ4s6m9KES331cDQ"
+        "hash": "b274b25d3f140d50bd7522af90e2c5e6a861a296bb6aa0cc491fc7f5efa73e23",
+        "signature": "llSvmy5ToMjWbD_yHxyB_APpVl1pgNqp3Mhh7mgptiBbFkWzt7ccorO2HXGTSLGDRM5hJS5BgHExZXeuZk95Dw"
       },
       "expect": "HELD:reader_drift"
     },
@@ -1433,7 +1433,7 @@
         "checker": {
           "name": "bloom.boundary.posture",
           "version": "1.0.0",
-          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+          "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
         },
         "checks": [
           {
@@ -1475,8 +1475,8 @@
         "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
         "at": "2026-12-01T11:03:00.000Z",
         "prev": "0000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "f3f2f1774c61e7734260cca838a26a9dc76eecc2937881219254ae251f9a0bf4",
-        "signature": "ZDvQKX_LqOyabgrzsUjAtSXo9n5n8Qz63kU1s7S70K6wPMyFg3rAlM8DwMMsLACEfmcDEew4vYKWiSSHxlKLBg"
+        "hash": "de5495c5a0cdec00e0cade8edb3feaca5669ee4b90b5d326e5164e449d4a229c",
+        "signature": "UfM8IZ28LLUuccGDvdrQ96jR5ufIIKhHRRYfXRPLHdx0PKIWz2cV6Eeh39_qBqn97s5VJAu3Dz754YpjzDXpCw"
       },
       "expect": "HELD:reader_drift"
     },
@@ -1784,7 +1784,7 @@
         "checker": {
           "name": "bloom.boundary.posture",
           "version": "1.0.0",
-          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+          "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
         },
         "checks": [
           {
@@ -1826,8 +1826,8 @@
         "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
         "at": "2026-12-01T11:04:00.000Z",
         "prev": "0000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "5e5b79321e3fc6fb7a55052fd1528368987e8531d59925e14e894bf52ebf4180",
-        "signature": "BZINfgpW7MXcLEVOhAgzV7HlpuGRr8RShurenUja3tcAMDezbM54IZoLw4nP9F6yeYIcAky2aiJFUb-N8VgCBg"
+        "hash": "6966df244405902e1aba81b327a46948e1321b4c850cf84841d185a3e663f63c",
+        "signature": "2E23CjrnzrShA241jl80UIR4NIZkBAMtaeMgvYK5C7weaH0J4UXW-2NB6ec9NXMHrzh9yFXEdJjemTmlNSsTDg"
       },
       "expect": "HELD:checker_drift"
     },
@@ -2125,7 +2125,7 @@
         "checker": {
           "name": "bloom.boundary.posture",
           "version": "1.0.0",
-          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+          "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
         },
         "checks": [
           {
@@ -2167,8 +2167,8 @@
         "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
         "at": "2026-12-01T11:05:00.000Z",
         "prev": "0000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "14c1b7446686d01cd497a70183a6e1b74f65edbf778eba60e1b47e8e2237900f",
-        "signature": "wWOIpxc78oTJn9OtW7e77KeEPiY3gEA5aJmc4dQ4--Ne7Y2SYYaYyptHswOzdx3Y9ltCwvfJayEPnAw2CsuzCg"
+        "hash": "86a257e8b2debf1a0e9b7a153fba3e92646520c2846d1327420d78cdccdde8b4",
+        "signature": "tPUYpeN6GYyjn-y7xBeLbSGphYA_I0N1kcjQLK6yEROclFc9P-jpxxO4KPND5neACzckPcXf9gbUAKcaGV6kCg"
       },
       "expect": "HELD:checker_drift"
     },
@@ -2466,7 +2466,7 @@
         "checker": {
           "name": "bloom.boundary.posture",
           "version": "1.0.0",
-          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+          "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
         },
         "checks": [
           {
@@ -2508,8 +2508,8 @@
         "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
         "at": "2026-12-01T11:06:00.000Z",
         "prev": "0000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "310bb802d6cea129e9121fb02af34c36c08aeadf7eb28ad1eeb839663e058c79",
-        "signature": "eUThv8GNqO27P04WK4Zd_2Hi7GF4MMH__QRIkrUXI5R2zA6jor1csMK0vBGzjXK_zBC-78zbb_DzkJUZHR8TAg"
+        "hash": "43c96885038ee130ce6f7db35e4f4636964b8764e3ae53d6f3d9b6dcae74d9f0",
+        "signature": "_ZOt75QpqShXM1vldZbciQafUwexviLqdfcYYis5Deuq2ck20zzOxJPAYmehEh_QxPpSVpFrSorA_kroLnIkBQ"
       },
       "expect": "HELD:posture_drift"
     },
@@ -2807,7 +2807,7 @@
         "checker": {
           "name": "bloom.boundary.posture",
           "version": "1.0.0",
-          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+          "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
         },
         "checks": [
           {
@@ -2849,8 +2849,8 @@
         "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
         "at": "2026-12-01T11:07:00.000Z",
         "prev": "0000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "cf28d49c471c1fd12633ba2b982d15e9eb21409c07fc08704ad1fafe73e204b6",
-        "signature": "QtvjZlaXzDJN7UziOzMX2Y9tIxBwT-JGskqQO51DZ6GWWNE8cDDa3MVeOJRSAvuXI78w96vYhpPRAe2WrQojAA"
+        "hash": "febd9c86af53f86def84b9b15bb3735d4f4f11220b2fe9625ad39a7ada76af36",
+        "signature": "noZRHZT58oQmLHyeM9PERFKCABM0-1cYdnwfbnL80Qlm2_E6isTlHJg8EI7Abp16kkhWum3RamyLOBgghhLcBA"
       },
       "expect": "HELD:versions_signed"
     },
@@ -3243,7 +3243,7 @@
         "checker": {
           "name": "bloom.boundary.posture",
           "version": "1.0.0",
-          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+          "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
         },
         "checks": [
           {
@@ -3285,8 +3285,8 @@
         "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
         "at": "2026-12-01T11:08:00.000Z",
         "prev": "0000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "29136b282c06e587c69dcfb1b439d9d2585f682578c843e9a2827d74e1d6065a",
-        "signature": "dp5GF3FCWkuwf1ZuingO9DRzJbA7WHVtLQzl8oUgb0SvjXz9BISnExlilEI0W0BiyiOP89aMK7A4SEStCFuwAg"
+        "hash": "ae9047c13e92fe6c3cb8bc9c4e41155ac0b30c7e00c48ea8c75430ba01f0aa74",
+        "signature": "XSXBz9h-J5Aocm23eqbChjpuZ6blWNqJoFkaeTnT10IOHeWB3zaTJxufncw3PdFZz9BzNi5L170ofPYIHM4dDA"
       },
       "expect": "HELD:versions_signed"
     },
@@ -3584,7 +3584,7 @@
         "checker": {
           "name": "bloom.boundary.posture",
           "version": "1.0.0",
-          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+          "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
         },
         "checks": [
           {
@@ -3626,8 +3626,8 @@
         "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
         "at": "2026-12-01T11:09:00.000Z",
         "prev": "0000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "93042c1b4cc93a6ea3b38f185f82f66385b22873dc8f3d3742f14d01cbb2446e",
-        "signature": "P4w75wAghD8IrezKwEfPsNsq2YNrdHiHa7emGIUrHF2ODXImZLflEZjLyn7xajOIfx0QIpPx9PENZxrC6ZPRBg"
+        "hash": "ca5e041cfadb6bec29d7d6f7d6a0ce017294317bf2a77a3403a980ad65da3d0c",
+        "signature": "dKmIg8Ltd3lB7cbWFVe6NZCnFgBI8F2FFOIwTWMkxXgpuFNVLD_OspGoSSf4RkJBNa0Dhi5dD2xTC85N3sk2Bw"
       },
       "expect": "HELD:claims_sealed"
     },
@@ -3925,7 +3925,7 @@
         "checker": {
           "name": "bloom.boundary.posture",
           "version": "1.0.0",
-          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+          "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
         },
         "checks": [
           {
@@ -3967,8 +3967,8 @@
         "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
         "at": "2026-12-01T11:10:00.000Z",
         "prev": "0000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "6bb1fa8e0019d95532fc1a49dc33de5cc87884c746f8e3461446b210717d9d37",
-        "signature": "SOePyT9_I14qc_3oEOdJICpTq4AROxE8zcBDVe2QD1Qv7_5K8dehskdPaVTPGbV-6aVsEqjCPx1GJEo-nBIwDg"
+        "hash": "ec6cacc5f497cbda23e001e71b73731076d3580c2af52b766d113e3e66fee294",
+        "signature": "66YSMrzX9gWm5_msdApkDZ7ZW98Ac0fe33-Y3pRTt0VCYnl5pDGoh2MDbhA7hC4ujC7qwK8hAPwqWuCQboa5BQ"
       },
       "expect": "HELD:proof_verifies"
     },
@@ -4357,7 +4357,7 @@
         "checker": {
           "name": "bloom.boundary.posture",
           "version": "1.0.0",
-          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+          "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
         },
         "checks": [
           {
@@ -4399,8 +4399,8 @@
         "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
         "at": "2026-12-01T11:11:00.000Z",
         "prev": "0000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "398fb4fd08627404845ab43a932dbaaac5484ca0f3d8ff09edb8977cb36b586a",
-        "signature": "0cdNwU8e0g84DStWVY1On5MU8CwpKO0BvUWwdkl6FJmGFsdYP0n7I7WmMOAA5Uqc_5AMzdIOv6DVr6M73OWTDw"
+        "hash": "225951d52063c5ad39329a2c85c106b86ad9b9613d1e757e2e8e180ffdd98aae",
+        "signature": "FRBavwoFMPEAZkLuhP84fIdlsFtXNigmhWRHwNrC-8ZEY5eeo3hxMYzkWEcrAX3E3SlyU5xWUEtZw3FVUWqUCg"
       },
       "expect": "REJECTED"
     },
@@ -4698,7 +4698,7 @@
         "checker": {
           "name": "bloom.boundary.posture",
           "version": "1.0.0",
-          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+          "sha256": "3b3a55caadf705af1bd19f32ab7233afac7db38da425e0b2aa98461747c66a73"
         },
         "checks": [
           {
@@ -4740,8 +4740,8 @@
         "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
         "at": "2026-12-01T11:00:00.000Z",
         "prev": "0000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "7798ae81df22e4c2ef10c96d16435108054eb30f6a0a1b0b502d5017facd0629",
-        "signature": "3gkFKieklnVOeH-O1SJWvL3crOo1gDKHMgWwg8jvuXRUsF4ZU0lM4HANmivLvOw_rPE_5rp1TsWI2Xqi79sFDA"
+        "hash": "e5dff12fb4a1baf3280b12b6290f95f1b5462a6c304739aaa44c22b919116791",
+        "signature": "NZJttMzdetb2GWcPJUn2nBSvPGiGHena8WeH-L4_7Py1DMoNAYCUuJRczkrL3MkQEvtelGizojY0lGxKRguyAw"
       },
       "expect": "REJECTED"
     },
