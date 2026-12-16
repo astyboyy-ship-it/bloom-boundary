@@ -103,6 +103,11 @@ export type IntentLock = {
   endpoint: string | null;
   constraints: { max_spend_usd: number | null; max_latency_ms: number | null; allowed_scopes: string[] };
   tools: IntentTool[];
+  /**
+   * The counterparty's post-quantum key, as ALG:key, when its intent record states one (postQuantumPin). Present only
+   * then, so older locks are unchanged. A tool receipt from the counterparty must then cosign with exactly this key.
+   */
+  pq_pin?: string;
 };
 
 /** With a baseline, drift findings block from `drift_threshold` (high) whatever the general threshold is. */
@@ -137,4 +142,6 @@ export type Posture = {
 };
 
 export type Signer = { kind: "key-file"; label: string; public_key: string };
-export type Proof = Posture & { artifacts: { path: string; sha256: string }[]; signer: Signer; digest: string; signature: string };
+/** Crypto-agility (../agility.ts): absent on proofs made before it, which verify as Ed25519 alone. */
+export type Agility = { algs?: string[]; cosigner_keys?: string[]; checker?: { name: string; version: string; sha256: string } };
+export type Proof = Posture & Agility & { artifacts: { path: string; sha256: string }[]; signer: Signer; digest: string; signature: string; cosignatures?: string[] };

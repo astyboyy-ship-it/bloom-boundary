@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { PROOF_SCHEMA, SEVERITIES, blocks, type Proof } from "./model.ts";
-import { HEX64, hashOf, isPublicKey, isSignature, proofDigest, verifySignature } from "./proof.ts";
+import { agilityProblems, isPinText, type Pin } from "../agility.ts";
+import { HEX64, hashOf, isPublicKey, isSignature, PROOF_DOMAIN, proofDigest, verifySignature } from "./proof.ts";
 
 /**
  * `bloom-boundary verify <proof>`: offline, no repository, no network. It checks the shape, that the content still
@@ -13,15 +14,16 @@ import { HEX64, hashOf, isPublicKey, isSignature, proofDigest, verifySignature }
  */
 export type VerifyResult = { ok: boolean; trusted: boolean; problems: string[]; notes: string[]; signer: string | null; gate: string | null };
 
-export function verifyProof(doc: unknown, trust: string[], readArtifact: (name: string) => Buffer | null): VerifyResult {
+/** pins: the post-quantum key pinned for a trusted Ed25519 key (--trust-pq); a pinned signer's proof must carry it and cosign with it. */
+export function verifyProof(doc: unknown, trust: string[], readArtifact: (name: string) => Buffer | null, pins: ReadonlyMap<string, Pin> = new Map()): VerifyResult {
   try {
-    return check(doc, trust, readArtifact);
+    return check(doc, trust, readArtifact, pins);
   } catch (e) {
     return { ok: false, trusted: false, problems: [`the proof is malformed (${e instanceof Error ? e.message : String(e)})`], notes: [], signer: null, gate: null };
   }
 }
 
-function check(doc: unknown, trust: string[], readArtifact: (name: string) => Buffer | null): VerifyResult {
+function check(doc: unknown, trust: string[], readArtifact: (name: string) => Buffer | null, pins: ReadonlyMap<string, Pin>): VerifyResult {
   const problems: string[] = [];
   const notes: string[] = [];
   const d = doc as Proof;
@@ -32,11 +34,12 @@ function check(doc: unknown, trust: string[], readArtifact: (name: string) => Bu
   else if (proofDigest(d as unknown as Record<string, unknown>) !== d.digest) problems.push("the content does not match the digest: the proof was altered after it was signed");
   if (!isSignature(d.signature)) problems.push("signature is missing or malformed");
   else if (signer && typeof d.digest === "string" && !verifySignature(signer, d.digest, d.signature)) problems.push("the signature does not verify under the signer key");
+  else if (typeof d.digest === "string") problems.push(...agilityProblems(d as unknown as Record<string, unknown>, PROOF_DOMAIN, d.digest, "optional", (signer && pins.get(signer)) || null));
 
   if (!Array.isArray(d.inventory) || hashOf(d.inventory) !== d.inventory_digest) problems.push("inventory_digest does not match the inventory");
   if (d.drift && hashOf(d.drift.changes) !== d.drift.digest) problems.push("drift.digest does not match the recorded changes");
   if (d.epoch !== undefined && !(Number.isInteger(d.epoch) && d.epoch >= 0)) problems.push("the epoch is not a whole number, 0 or more");
-  if (d.intent !== undefined && !(d.intent && HEX64.test(d.intent.hash) && isPublicKey(d.intent.public_key) && Array.isArray(d.intent.tools) && d.intent.tools.every((t) => HEX64.test(t?.digest))))
+  if (d.intent !== undefined && !(d.intent && HEX64.test(d.intent.hash) && isPublicKey(d.intent.public_key) && Array.isArray(d.intent.tools) && d.intent.tools.every((t) => HEX64.test(t?.digest)) && (d.intent.pq_pin === undefined || isPinText(d.intent.pq_pin))))
     problems.push("the intent lock is malformed: it needs the intent hash, the counterparty's Ed25519 key and each pinned tool's digest");
 
   const threshold = d.gate?.threshold;

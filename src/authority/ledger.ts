@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import { agilityProblems } from "../agility.ts";
 import { hashOf, verifySignature } from "../posture/proof.ts";
 
 /**
@@ -56,9 +57,9 @@ function keyOf(kind: unknown, p: Record<string, unknown>): string | null {
   return null;
 }
 
-/** The payload's own digest: the hash of everything but `digest` and `signature`, as every Bloom artifact. */
+/** The payload's own digest: the hash of everything but `digest`, `signature` and any `cosignatures`, as every Bloom artifact. */
 export const payloadDigest = (p: Record<string, unknown>): string => {
-  const { digest: _d, signature: _s, ...body } = p;
+  const { digest: _d, signature: _s, cosignatures: _c, ...body } = p;
   return hashOf(body);
 };
 
@@ -84,7 +85,7 @@ export function readLedger(text: string): { records: LedgerRecord[]; head: strin
     // Each payload's own signature, under its own domain: a statement forged and re-hashed fails here, not only at clear.
     const p = r.payload as Payload & { signer?: unknown; issuer?: unknown; signature?: unknown };
     const who = r.kind === "lease" ? (isObj(p.signer) ? p.signer.public_key : null) : isObj(p.issuer) ? p.issuer.public_key : null;
-    if (!verifySignature(who, p.digest, p.signature, r.kind === "lease" ? LEASE_DOMAIN : WITNESS_DOMAIN))
+    if (!verifySignature(who, p.digest, p.signature, r.kind === "lease" ? LEASE_DOMAIN : WITNESS_DOMAIN) || agilityProblems(r.payload, r.kind === "lease" ? LEASE_DOMAIN : WITNESS_DOMAIN, p.digest).length)
       throw new LedgerError(`${at}: the recorded ${r.kind === "lease" ? "lease" : "statement"}'s signature no longer verifies: the ledger was rewritten`);
     if (keyOf(r.kind, r.payload) !== r.idempotency_key) throw new LedgerError(`${at}: its idempotency key does not follow from its payload`);
     const f = first.get(r.idempotency_key);

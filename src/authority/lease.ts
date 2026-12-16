@@ -1,4 +1,5 @@
 import type { IntentTool, Proof } from "../posture/model.ts";
+import { agilityProblems, algFields, checkerOf, cosign, pinText, type Pin } from "../agility.ts";
 import { HEX64, hashOf, isPublicKey, isSignature, verifySignature, type KeySigner } from "../posture/proof.ts";
 import type { Problem } from "./codes.ts";
 import { LEASE_DOMAIN, leaseKey } from "./ledger.ts";
@@ -34,8 +35,13 @@ export type Lease = {
   allowed_scopes: string[];
   max_spend_usd: number;
   signer: { kind: "key-file"; label: string; public_key: string };
+  /** Crypto-agility (../agility.ts): absent on leases issued before it, which verify as Ed25519 alone. */
+  algs?: string[];
+  cosigner_keys?: string[];
+  checker?: { name: string; version: string; sha256: string };
   digest: string;
   signature: string;
+  cosignatures?: string[];
 };
 export type LeaseRequest = { schema: typeof LEASE_REQUEST_SCHEMA; lease_id: string; tools: string[]; allowed_scopes: string[]; max_spend_usd: number; not_before: string; not_after: string; epoch: number };
 /** What a parent grants, whichever kind of parent it is. A lock has no window and may state no cap. */
@@ -132,7 +138,7 @@ export function issueProblems(parent: Bounds, parentIsLease: boolean, req: Lease
 }
 
 export function issueLease(parent: { schema: string; digest: string; bounds: Bounds }, req: LeaseRequest, signer: KeySigner): Lease {
-  const body: Omit<Lease, "digest" | "signature"> = {
+  const body: Omit<Lease, "digest" | "signature" | "cosignatures"> = {
     schema: LEASE_SCHEMA,
     lease_id: req.lease_id,
     idempotency_key: leaseKey(parent.digest, req.lease_id),
@@ -145,15 +151,22 @@ export function issueLease(parent: { schema: string; digest: string; bounds: Bou
     allowed_scopes: req.allowed_scopes,
     max_spend_usd: req.max_spend_usd,
     signer: { kind: "key-file", label: "Ed25519 key file (--key)", public_key: signer.publicKey },
+    ...algFields(signer),
+    checker: checkerOf(),
   };
   const digest = hashOf(body);
-  const lease: Lease = { ...body, digest, signature: signer.sign(digest) };
-  if (!verifySignature(lease.signer.public_key, digest, lease.signature, LEASE_DOMAIN)) throw new Error("the lease signature does not verify under the key it was made with; nothing was written");
+  const lease: Lease = { ...body, digest, signature: signer.sign(digest), ...cosign(signer, LEASE_DOMAIN, digest) };
+  if (!verifySignature(lease.signer.public_key, digest, lease.signature, LEASE_DOMAIN) || agilityProblems(lease as unknown as Record<string, unknown>, LEASE_DOMAIN, digest).length) throw new Error("the lease signature does not verify under the key it was made with; nothing was written");
   return lease;
 }
 
-/** A lease's integrity: shape, digest, signature under the lease domain, its idempotency key, and a pinned signer. */
-export function leaseIntegrity(doc: unknown, trust: string[]): Problem[] {
+/**
+ * A lease's integrity: shape, digest, signature under the lease domain, its idempotency key, and a pinned signer.
+ * pins: the post-quantum key pinned for a trusted key (--trust-pq). inherited: the pin its parent (a lock or lease
+ * signed by the same Ed25519 key) published in its own signed body. Under either, a lease signed with Ed25519 alone,
+ * or with another post-quantum key, is refused as a downgrade.
+ */
+export function leaseIntegrity(doc: unknown, trust: string[], pins: ReadonlyMap<string, Pin> = new Map(), inherited: Pin | null = null): Problem[] {
   const broken = (detail: string): Problem[] => [{ code: "CHAIN_BROKEN", subject: "lease", detail }];
   const l = doc as Lease;
   if (!isObj(l) || l.schema !== LEASE_SCHEMA) return broken(`not a ${LEASE_SCHEMA} file`);
@@ -161,9 +174,14 @@ export function leaseIntegrity(doc: unknown, trust: string[]): Problem[] {
   const lockOk = isObj(l.lock) && HEX64.test(String(l.lock.digest)) && HEX64.test(String(l.lock.intent_hash)) && Number.isInteger(l.lock.epoch);
   if (!toolsOk || !lockOk || !isObj(l.parent) || !HEX64.test(String(l.parent.digest)) || !Number.isInteger(l.epoch) || typeof l.max_spend_usd !== "number" || Number.isNaN(instant(l.not_before)) || Number.isNaN(instant(l.not_after)) || !Array.isArray(l.allowed_scopes))
     return broken("the lease is malformed");
-  const { digest, signature, ...body } = l;
+  const { digest, signature, cosignatures: _cosignatures, ...body } = l;
   if (!HEX64.test(String(digest)) || hashOf(body) !== digest) return broken("its content does not match its digest: edited after signing");
   if (!isPublicKey(l.signer?.public_key) || !isSignature(signature) || !verifySignature(l.signer.public_key, digest, signature, LEASE_DOMAIN)) return broken("its signature does not verify under its signer key and the lease domain");
+  const own = pins.get(l.signer.public_key) ?? null;
+  const agility = agilityProblems(l as unknown as Record<string, unknown>, LEASE_DOMAIN, digest, "optional", own);
+  if (inherited && (!own || pinText(own) !== pinText(inherited)))
+    for (const p of agilityProblems(l as unknown as Record<string, unknown>, LEASE_DOMAIN, digest, "optional", inherited)) if (!agility.includes(p)) agility.push(`${p} (pinned by its parent)`);
+  if (agility.length) return broken(`its signatures do not hold: ${agility.join("; ")}`);
   if (l.idempotency_key !== leaseKey(l.parent.digest, l.lease_id)) return broken("its idempotency key does not follow from its parent and id");
   if (l.epoch !== l.lock.epoch) return broken("its epoch differs from its lock's epoch");
   if (!trust.length) return broken("its signer is not pinned: pass --trust <public key>");
