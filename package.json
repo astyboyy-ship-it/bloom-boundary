@@ -13,6 +13,7 @@
   "scripts": {
     "boundary": "node bin/boundary.mjs",
     "test": "node --test --test-concurrency=1 test/*.test.ts",
-    "typecheck": "node scripts/typecheck.ts"
+    "typecheck": "node scripts/typecheck.ts",
+    "conformance": "node scripts/conformance.ts"
   }
 }

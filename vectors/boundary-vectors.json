@@ -1,0 +1,5123 @@
+{
+  "schema": "bloom-boundary-vectors/1",
+  "kernel_version": "1.0.0",
+  "note": "Synthetic: keys from published seeds, hand-built proofs with an empty inventory, and the kernel's own vector claims. Nothing here is a real workspace, model run or contract.",
+  "checker": {
+    "name": "bloom.boundary.posture",
+    "version": "1.0.0",
+    "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+  },
+  "context": {
+    "postureTrust": [
+      "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+    ]
+  },
+  "trusted_issuers": [
+    "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+  ],
+  "vectors": [
+    {
+      "name": "posture matches the lock, with the locked readers and checkers",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+        },
+        "predicate": "boundary.posture",
+        "value": true,
+        "evidence": [
+          {
+            "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T10:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949",
+            "signature": "TFfgh0C6oIMP6Hy1MaF2hB0F9j4WiB4kiYaVSBigEI0dgE5VHaptnPvRp-ErZeHxPOM_rPVyWJ5LDlSmsandAQ"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "digest": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18",
+            "signature": "7u3p4vcbf85JU2oywfpH_wVfzpNEHcRiyb4X3msW7ekZi9TPno_7jGjwrH_4s2lLihsqalgENBZlfQ19pyb5Bg"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": true
+                }
+              ],
+              "verdict": "ADMITTED",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "90302401b79a72dc81ff48b8fe5691f017f0403116c53f01308363ebdebfe19c",
+              "signature": "rJ3474GGogxzLDSB8E7GGGYvq4Mm3rOF5onjof_dQYje3yWyHaQ3vJveel1xBvMspDLJ0QeIwcbvboTHLpK-CA"
+            }
+          ]
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": true
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": true
+          },
+          {
+            "id": "versions_signed",
+            "ok": true
+          },
+          {
+            "id": "posture_drift",
+            "ok": true
+          },
+          {
+            "id": "checker_drift",
+            "ok": true
+          },
+          {
+            "id": "reader_drift",
+            "ok": true
+          }
+        ],
+        "verdict": "ADMITTED",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:00:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "7798ae81df22e4c2ef10c96d16435108054eb30f6a0a1b0b502d5017facd0629",
+        "signature": "3gkFKieklnVOeH-O1SJWvL3crOo1gDKHMgWwg8jvuXRUsF4ZU0lM4HANmivLvOw_rPE_5rp1TsWI2Xqi79sFDA"
+      },
+      "expect": "ADMITTED"
+    },
+    {
+      "name": "the lock judged against itself",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+        },
+        "predicate": "boundary.posture",
+        "value": true,
+        "evidence": [
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "digest": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18",
+            "signature": "7u3p4vcbf85JU2oywfpH_wVfzpNEHcRiyb4X3msW7ekZi9TPno_7jGjwrH_4s2lLihsqalgENBZlfQ19pyb5Bg"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": true
+                }
+              ],
+              "verdict": "ADMITTED",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "90302401b79a72dc81ff48b8fe5691f017f0403116c53f01308363ebdebfe19c",
+              "signature": "rJ3474GGogxzLDSB8E7GGGYvq4Mm3rOF5onjof_dQYje3yWyHaQ3vJveel1xBvMspDLJ0QeIwcbvboTHLpK-CA"
+            }
+          ]
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": true
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": true
+          },
+          {
+            "id": "versions_signed",
+            "ok": true
+          },
+          {
+            "id": "posture_drift",
+            "ok": true
+          },
+          {
+            "id": "checker_drift",
+            "ok": true
+          },
+          {
+            "id": "reader_drift",
+            "ok": true
+          }
+        ],
+        "verdict": "ADMITTED",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:01:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "2dfd1382486f3c7ca56e0d931a5b423ae9e7981ecb217ffc335acaac368b467d",
+        "signature": "77syRAiDHZtyIECckO1LNTo56vzke_Js9NSC2tMyCm1_n145RtExgqUx_bOqBtjWE_9ovZljEjPvXWjGNUm6AQ"
+      },
+      "expect": "ADMITTED"
+    },
+    {
+      "name": "a claim read by a model the version lock does not pin",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+        },
+        "predicate": "boundary.posture",
+        "value": true,
+        "evidence": [
+          {
+            "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T10:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949",
+            "signature": "TFfgh0C6oIMP6Hy1MaF2hB0F9j4WiB4kiYaVSBigEI0dgE5VHaptnPvRp-ErZeHxPOM_rPVyWJ5LDlSmsandAQ"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "digest": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18",
+            "signature": "7u3p4vcbf85JU2oywfpH_wVfzpNEHcRiyb4X3msW7ekZi9TPno_7jGjwrH_4s2lLihsqalgENBZlfQ19pyb5Bg"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": true
+                }
+              ],
+              "verdict": "ADMITTED",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "90302401b79a72dc81ff48b8fe5691f017f0403116c53f01308363ebdebfe19c",
+              "signature": "rJ3474GGogxzLDSB8E7GGGYvq4Mm3rOF5onjof_dQYje3yWyHaQ3vJveel1xBvMspDLJ0QeIwcbvboTHLpK-CA"
+            },
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-b",
+                  "family": "family-b",
+                  "value": {
+                    "n": 30,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": false
+                }
+              ],
+              "verdict": "HELD:agreement",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "b4e766a71d0ee5da735a59b28d2315d30a6ee6b6bd774fa93da1d5c536e3d66c",
+              "signature": "Vne9k_A9KkpVg1dfTNJ3HgxnU6BducHfDVolgtHzGwwzc-XKSysYOf3rWYIIWgH-CPAbo1Be-WCsOva8n5YzAg"
+            }
+          ]
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": true
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": true
+          },
+          {
+            "id": "versions_signed",
+            "ok": true
+          },
+          {
+            "id": "posture_drift",
+            "ok": true
+          },
+          {
+            "id": "checker_drift",
+            "ok": true
+          },
+          {
+            "id": "reader_drift",
+            "ok": false
+          }
+        ],
+        "verdict": "HELD:reader_drift",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:02:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "383f7e0223fa254a6ae88944b73256edc84608bf4919fb1aa42480d208ce90c1",
+        "signature": "TQowZnH2QpnLvvE07CFii5mujbEMFXQuubZGGewtLk4htPnTFGy5Fg5eNfJQLNfYDnE1YBOZ4s6m9KES331cDQ"
+      },
+      "expect": "HELD:reader_drift"
+    },
+    {
+      "name": "a model declared in use without a claim",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+        },
+        "predicate": "boundary.posture",
+        "value": true,
+        "evidence": [
+          {
+            "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T10:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949",
+            "signature": "TFfgh0C6oIMP6Hy1MaF2hB0F9j4WiB4kiYaVSBigEI0dgE5VHaptnPvRp-ErZeHxPOM_rPVyWJ5LDlSmsandAQ"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "digest": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18",
+            "signature": "7u3p4vcbf85JU2oywfpH_wVfzpNEHcRiyb4X3msW7ekZi9TPno_7jGjwrH_4s2lLihsqalgENBZlfQ19pyb5Bg"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": true
+                }
+              ],
+              "verdict": "ADMITTED",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "90302401b79a72dc81ff48b8fe5691f017f0403116c53f01308363ebdebfe19c",
+              "signature": "rJ3474GGogxzLDSB8E7GGGYvq4Mm3rOF5onjof_dQYje3yWyHaQ3vJveel1xBvMspDLJ0QeIwcbvboTHLpK-CA"
+            }
+          ],
+          "in_use": {
+            "readers": [
+              {
+                "id": "model-a-next",
+                "family": "family-a"
+              }
+            ],
+            "checkers": []
+          }
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": true
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": true
+          },
+          {
+            "id": "versions_signed",
+            "ok": true
+          },
+          {
+            "id": "posture_drift",
+            "ok": true
+          },
+          {
+            "id": "checker_drift",
+            "ok": true
+          },
+          {
+            "id": "reader_drift",
+            "ok": false
+          }
+        ],
+        "verdict": "HELD:reader_drift",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:03:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "f3f2f1774c61e7734260cca838a26a9dc76eecc2937881219254ae251f9a0bf4",
+        "signature": "ZDvQKX_LqOyabgrzsUjAtSXo9n5n8Qz63kU1s7S70K6wPMyFg3rAlM8DwMMsLACEfmcDEew4vYKWiSSHxlKLBg"
+      },
+      "expect": "HELD:reader_drift"
+    },
+    {
+      "name": "another version of a pinned checker",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+        },
+        "predicate": "boundary.posture",
+        "value": true,
+        "evidence": [
+          {
+            "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T10:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949",
+            "signature": "TFfgh0C6oIMP6Hy1MaF2hB0F9j4WiB4kiYaVSBigEI0dgE5VHaptnPvRp-ErZeHxPOM_rPVyWJ5LDlSmsandAQ"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "digest": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18",
+            "signature": "7u3p4vcbf85JU2oywfpH_wVfzpNEHcRiyb4X3msW7ekZi9TPno_7jGjwrH_4s2lLihsqalgENBZlfQ19pyb5Bg"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": true
+                }
+              ],
+              "verdict": "ADMITTED",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "90302401b79a72dc81ff48b8fe5691f017f0403116c53f01308363ebdebfe19c",
+              "signature": "rJ3474GGogxzLDSB8E7GGGYvq4Mm3rOF5onjof_dQYje3yWyHaQ3vJveel1xBvMspDLJ0QeIwcbvboTHLpK-CA"
+            }
+          ],
+          "in_use": {
+            "readers": [],
+            "checkers": [
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.1",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ]
+          }
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": true
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": true
+          },
+          {
+            "id": "versions_signed",
+            "ok": true
+          },
+          {
+            "id": "posture_drift",
+            "ok": true
+          },
+          {
+            "id": "checker_drift",
+            "ok": false
+          },
+          {
+            "id": "reader_drift",
+            "ok": true
+          }
+        ],
+        "verdict": "HELD:checker_drift",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:04:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "5e5b79321e3fc6fb7a55052fd1528368987e8531d59925e14e894bf52ebf4180",
+        "signature": "BZINfgpW7MXcLEVOhAgzV7HlpuGRr8RShurenUja3tcAMDezbM54IZoLw4nP9F6yeYIcAky2aiJFUb-N8VgCBg"
+      },
+      "expect": "HELD:checker_drift"
+    },
+    {
+      "name": "the proof was signed by a Boundary build the version lock does not pin",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "8adc383a4dbe920469dfa04c0eafb1afe224a8182c10fbb4c1f5a353ad750ea8"
+        },
+        "predicate": "boundary.posture",
+        "value": true,
+        "evidence": [
+          {
+            "sha256": "8adc383a4dbe920469dfa04c0eafb1afe224a8182c10fbb4c1f5a353ad750ea8"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T10:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors-next",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "8adc383a4dbe920469dfa04c0eafb1afe224a8182c10fbb4c1f5a353ad750ea8",
+            "signature": "wVcA6DYrr_IqLg9AsjMBcAJQYQnIX8CxpKQE3SvAOLKLf0wss3aOAgcNzNFyZRVBr9evfjjjgrqo5p899XpeDw"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "digest": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18",
+            "signature": "7u3p4vcbf85JU2oywfpH_wVfzpNEHcRiyb4X3msW7ekZi9TPno_7jGjwrH_4s2lLihsqalgENBZlfQ19pyb5Bg"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": true
+                }
+              ],
+              "verdict": "ADMITTED",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "90302401b79a72dc81ff48b8fe5691f017f0403116c53f01308363ebdebfe19c",
+              "signature": "rJ3474GGogxzLDSB8E7GGGYvq4Mm3rOF5onjof_dQYje3yWyHaQ3vJveel1xBvMspDLJ0QeIwcbvboTHLpK-CA"
+            }
+          ]
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": true
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": true
+          },
+          {
+            "id": "versions_signed",
+            "ok": true
+          },
+          {
+            "id": "posture_drift",
+            "ok": true
+          },
+          {
+            "id": "checker_drift",
+            "ok": false
+          },
+          {
+            "id": "reader_drift",
+            "ok": true
+          }
+        ],
+        "verdict": "HELD:checker_drift",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:05:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "14c1b7446686d01cd497a70183a6e1b74f65edbf778eba60e1b47e8e2237900f",
+        "signature": "wWOIpxc78oTJn9OtW7e77KeEPiY3gEA5aJmc4dQ4--Ne7Y2SYYaYyptHswOzdx3Y9ltCwvfJayEPnAw2CsuzCg"
+      },
+      "expect": "HELD:checker_drift"
+    },
+    {
+      "name": "a posture other than the locked one, signed and passing its own gate",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "819429ed76ef7a05f6449cba86f82ac7801ce7c608b160cc7648c903c6534872"
+        },
+        "predicate": "boundary.posture",
+        "value": true,
+        "evidence": [
+          {
+            "sha256": "819429ed76ef7a05f6449cba86f82ac7801ce7c608b160cc7648c903c6534872"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T10:05:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "7f43e5ac7da276d2e8978bf2d5cd56d85916796a8ec58fa9a4f015522207bab3",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.5,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "819429ed76ef7a05f6449cba86f82ac7801ce7c608b160cc7648c903c6534872",
+            "signature": "TYkqt5kYQEJTO81oQ1MhDpzURbCkG_ipo2VkibnwGMkq0O-5rVq6MQvMNh_1yl2Is-6GmqDLvapOwDhuEyJLAw"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "digest": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18",
+            "signature": "7u3p4vcbf85JU2oywfpH_wVfzpNEHcRiyb4X3msW7ekZi9TPno_7jGjwrH_4s2lLihsqalgENBZlfQ19pyb5Bg"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": true
+                }
+              ],
+              "verdict": "ADMITTED",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "90302401b79a72dc81ff48b8fe5691f017f0403116c53f01308363ebdebfe19c",
+              "signature": "rJ3474GGogxzLDSB8E7GGGYvq4Mm3rOF5onjof_dQYje3yWyHaQ3vJveel1xBvMspDLJ0QeIwcbvboTHLpK-CA"
+            }
+          ]
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": true
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": true
+          },
+          {
+            "id": "versions_signed",
+            "ok": true
+          },
+          {
+            "id": "posture_drift",
+            "ok": false
+          },
+          {
+            "id": "checker_drift",
+            "ok": true
+          },
+          {
+            "id": "reader_drift",
+            "ok": true
+          }
+        ],
+        "verdict": "HELD:posture_drift",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:06:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "310bb802d6cea129e9121fb02af34c36c08aeadf7eb28ad1eeb839663e058c79",
+        "signature": "eUThv8GNqO27P04WK4Zd_2Hi7GF4MMH__QRIkrUXI5R2zA6jor1csMK0vBGzjXK_zBC-78zbb_DzkJUZHR8TAg"
+      },
+      "expect": "HELD:posture_drift"
+    },
+    {
+      "name": "a version lock signed by a key that is not pinned",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+        },
+        "predicate": "boundary.posture",
+        "value": true,
+        "evidence": [
+          {
+            "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "56c422de3e8254e52309cd3a842beb9de2f9918784637cb517ca4eefaf759a98"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T10:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949",
+            "signature": "TFfgh0C6oIMP6Hy1MaF2hB0F9j4WiB4kiYaVSBigEI0dgE5VHaptnPvRp-ErZeHxPOM_rPVyWJ5LDlSmsandAQ"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "bb1zxyzRIkMvn6yqIHscuQEHrQZvuQVPpgFfZpsD8II"
+            },
+            "digest": "56c422de3e8254e52309cd3a842beb9de2f9918784637cb517ca4eefaf759a98",
+            "signature": "9tH7VbmYHb6ZxIz2RBiejidwng489KYRhL_xQHHIuR0lSQF19zAS1B-2b4BWKiF9z6Bh7k-hIuXd1MUkDVyQBA"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": true
+                }
+              ],
+              "verdict": "ADMITTED",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "90302401b79a72dc81ff48b8fe5691f017f0403116c53f01308363ebdebfe19c",
+              "signature": "rJ3474GGogxzLDSB8E7GGGYvq4Mm3rOF5onjof_dQYje3yWyHaQ3vJveel1xBvMspDLJ0QeIwcbvboTHLpK-CA"
+            }
+          ]
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": true
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": true
+          },
+          {
+            "id": "versions_signed",
+            "ok": false
+          },
+          {
+            "id": "posture_drift",
+            "ok": true
+          },
+          {
+            "id": "checker_drift",
+            "ok": true
+          },
+          {
+            "id": "reader_drift",
+            "ok": true
+          }
+        ],
+        "verdict": "HELD:versions_signed",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:07:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "cf28d49c471c1fd12633ba2b982d15e9eb21409c07fc08704ad1fafe73e204b6",
+        "signature": "QtvjZlaXzDJN7UziOzMX2Y9tIxBwT-JGskqQO51DZ6GWWNE8cDDa3MVeOJRSAvuXI78w96vYhpPRAe2WrQojAA"
+      },
+      "expect": "HELD:versions_signed"
+    },
+    {
+      "name": "a version lock edited to add a model without re-signing",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+        },
+        "predicate": "boundary.posture",
+        "value": true,
+        "evidence": [
+          {
+            "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T10:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949",
+            "signature": "TFfgh0C6oIMP6Hy1MaF2hB0F9j4WiB4kiYaVSBigEI0dgE5VHaptnPvRp-ErZeHxPOM_rPVyWJ5LDlSmsandAQ"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              },
+              {
+                "id": "model-b",
+                "family": "family-b"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "digest": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18",
+            "signature": "7u3p4vcbf85JU2oywfpH_wVfzpNEHcRiyb4X3msW7ekZi9TPno_7jGjwrH_4s2lLihsqalgENBZlfQ19pyb5Bg"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": true
+                }
+              ],
+              "verdict": "ADMITTED",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "90302401b79a72dc81ff48b8fe5691f017f0403116c53f01308363ebdebfe19c",
+              "signature": "rJ3474GGogxzLDSB8E7GGGYvq4Mm3rOF5onjof_dQYje3yWyHaQ3vJveel1xBvMspDLJ0QeIwcbvboTHLpK-CA"
+            },
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-b",
+                  "family": "family-b",
+                  "value": {
+                    "n": 30,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": false
+                }
+              ],
+              "verdict": "HELD:agreement",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "b4e766a71d0ee5da735a59b28d2315d30a6ee6b6bd774fa93da1d5c536e3d66c",
+              "signature": "Vne9k_A9KkpVg1dfTNJ3HgxnU6BducHfDVolgtHzGwwzc-XKSysYOf3rWYIIWgH-CPAbo1Be-WCsOva8n5YzAg"
+            }
+          ]
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": true
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": true
+          },
+          {
+            "id": "versions_signed",
+            "ok": false
+          },
+          {
+            "id": "posture_drift",
+            "ok": true
+          },
+          {
+            "id": "checker_drift",
+            "ok": true
+          },
+          {
+            "id": "reader_drift",
+            "ok": true
+          }
+        ],
+        "verdict": "HELD:versions_signed",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:08:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "29136b282c06e587c69dcfb1b439d9d2585f682578c843e9a2827d74e1d6065a",
+        "signature": "dp5GF3FCWkuwf1ZuingO9DRzJbA7WHVtLQzl8oUgb0SvjXz9BISnExlilEI0W0BiyiOP89aMK7A4SEStCFuwAg"
+      },
+      "expect": "HELD:versions_signed"
+    },
+    {
+      "name": "a vouched-for claim edited after sealing",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+        },
+        "predicate": "boundary.posture",
+        "value": true,
+        "evidence": [
+          {
+            "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T10:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949",
+            "signature": "TFfgh0C6oIMP6Hy1MaF2hB0F9j4WiB4kiYaVSBigEI0dgE5VHaptnPvRp-ErZeHxPOM_rPVyWJ5LDlSmsandAQ"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "digest": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18",
+            "signature": "7u3p4vcbf85JU2oywfpH_wVfzpNEHcRiyb4X3msW7ekZi9TPno_7jGjwrH_4s2lLihsqalgENBZlfQ19pyb5Bg"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": false
+                }
+              ],
+              "verdict": "HELD:agreement",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "b4e766a71d0ee5da735a59b28d2315d30a6ee6b6bd774fa93da1d5c536e3d66c",
+              "signature": "Vne9k_A9KkpVg1dfTNJ3HgxnU6BducHfDVolgtHzGwwzc-XKSysYOf3rWYIIWgH-CPAbo1Be-WCsOva8n5YzAg"
+            }
+          ]
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": true
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": false
+          },
+          {
+            "id": "versions_signed",
+            "ok": true
+          },
+          {
+            "id": "posture_drift",
+            "ok": true
+          },
+          {
+            "id": "checker_drift",
+            "ok": true
+          },
+          {
+            "id": "reader_drift",
+            "ok": true
+          }
+        ],
+        "verdict": "HELD:claims_sealed",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:09:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "93042c1b4cc93a6ea3b38f185f82f66385b22873dc8f3d3742f14d01cbb2446e",
+        "signature": "P4w75wAghD8IrezKwEfPsNsq2YNrdHiHa7emGIUrHF2ODXImZLflEZjLyn7xajOIfx0QIpPx9PENZxrC6ZPRBg"
+      },
+      "expect": "HELD:claims_sealed"
+    },
+    {
+      "name": "a proof signed by a key that is not pinned",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "f84cdb9a497cc64c60a3623e418383c0a8d4dda15a23f04daa5f047a092a3c08"
+        },
+        "predicate": "boundary.posture",
+        "value": true,
+        "evidence": [
+          {
+            "sha256": "f84cdb9a497cc64c60a3623e418383c0a8d4dda15a23f04daa5f047a092a3c08"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T10:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "bb1zxyzRIkMvn6yqIHscuQEHrQZvuQVPpgFfZpsD8II"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "f84cdb9a497cc64c60a3623e418383c0a8d4dda15a23f04daa5f047a092a3c08",
+            "signature": "rF9jvW7x_CMARykacI90xQceaXrAYQoNO72UPFn5yoQfc879sGeTzXVKNPg_z8Xb1LAEbHpGBlJ1p4FvYpSMBA"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "digest": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18",
+            "signature": "7u3p4vcbf85JU2oywfpH_wVfzpNEHcRiyb4X3msW7ekZi9TPno_7jGjwrH_4s2lLihsqalgENBZlfQ19pyb5Bg"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": true
+                }
+              ],
+              "verdict": "ADMITTED",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "90302401b79a72dc81ff48b8fe5691f017f0403116c53f01308363ebdebfe19c",
+              "signature": "rJ3474GGogxzLDSB8E7GGGYvq4Mm3rOF5onjof_dQYje3yWyHaQ3vJveel1xBvMspDLJ0QeIwcbvboTHLpK-CA"
+            }
+          ]
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": false
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": true
+          },
+          {
+            "id": "versions_signed",
+            "ok": true
+          },
+          {
+            "id": "posture_drift",
+            "ok": true
+          },
+          {
+            "id": "checker_drift",
+            "ok": true
+          },
+          {
+            "id": "reader_drift",
+            "ok": true
+          }
+        ],
+        "verdict": "HELD:proof_verifies",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:10:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "6bb1fa8e0019d95532fc1a49dc33de5cc87884c746f8e3461446b210717d9d37",
+        "signature": "SOePyT9_I14qc_3oEOdJICpTq4AROxE8zcBDVe2QD1Qv7_5K8dehskdPaVTPGbV-6aVsEqjCPx1GJEo-nBIwDg"
+      },
+      "expect": "HELD:proof_verifies"
+    },
+    {
+      "name": "ADMITTED sealed over reader drift, skipping the checker",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+        },
+        "predicate": "boundary.posture",
+        "value": true,
+        "evidence": [
+          {
+            "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T10:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949",
+            "signature": "TFfgh0C6oIMP6Hy1MaF2hB0F9j4WiB4kiYaVSBigEI0dgE5VHaptnPvRp-ErZeHxPOM_rPVyWJ5LDlSmsandAQ"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "digest": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18",
+            "signature": "7u3p4vcbf85JU2oywfpH_wVfzpNEHcRiyb4X3msW7ekZi9TPno_7jGjwrH_4s2lLihsqalgENBZlfQ19pyb5Bg"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": true
+                }
+              ],
+              "verdict": "ADMITTED",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "90302401b79a72dc81ff48b8fe5691f017f0403116c53f01308363ebdebfe19c",
+              "signature": "rJ3474GGogxzLDSB8E7GGGYvq4Mm3rOF5onjof_dQYje3yWyHaQ3vJveel1xBvMspDLJ0QeIwcbvboTHLpK-CA"
+            },
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-b",
+                  "family": "family-b",
+                  "value": {
+                    "n": 30,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": false
+                }
+              ],
+              "verdict": "HELD:agreement",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "b4e766a71d0ee5da735a59b28d2315d30a6ee6b6bd774fa93da1d5c536e3d66c",
+              "signature": "Vne9k_A9KkpVg1dfTNJ3HgxnU6BducHfDVolgtHzGwwzc-XKSysYOf3rWYIIWgH-CPAbo1Be-WCsOva8n5YzAg"
+            }
+          ]
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": true
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": true
+          },
+          {
+            "id": "versions_signed",
+            "ok": true
+          },
+          {
+            "id": "posture_drift",
+            "ok": true
+          },
+          {
+            "id": "checker_drift",
+            "ok": true
+          },
+          {
+            "id": "reader_drift",
+            "ok": true
+          }
+        ],
+        "verdict": "ADMITTED",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:11:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "398fb4fd08627404845ab43a932dbaaac5484ca0f3d8ff09edb8977cb36b586a",
+        "signature": "0cdNwU8e0g84DStWVY1On5MU8CwpKO0BvUWwdkl6FJmGFsdYP0n7I7WmMOAA5Uqc_5AMzdIOv6DVr6M73OWTDw"
+      },
+      "expect": "REJECTED"
+    },
+    {
+      "name": "value changed after signing",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+        },
+        "predicate": "boundary.posture",
+        "value": false,
+        "evidence": [
+          {
+            "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T10:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949",
+            "signature": "TFfgh0C6oIMP6Hy1MaF2hB0F9j4WiB4kiYaVSBigEI0dgE5VHaptnPvRp-ErZeHxPOM_rPVyWJ5LDlSmsandAQ"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "digest": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18",
+            "signature": "7u3p4vcbf85JU2oywfpH_wVfzpNEHcRiyb4X3msW7ekZi9TPno_7jGjwrH_4s2lLihsqalgENBZlfQ19pyb5Bg"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": true
+                }
+              ],
+              "verdict": "ADMITTED",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "90302401b79a72dc81ff48b8fe5691f017f0403116c53f01308363ebdebfe19c",
+              "signature": "rJ3474GGogxzLDSB8E7GGGYvq4Mm3rOF5onjof_dQYje3yWyHaQ3vJveel1xBvMspDLJ0QeIwcbvboTHLpK-CA"
+            }
+          ]
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "0e6738a55aaed743ef0d9d828c5da3d81976aaf1083da65206ff8b23df785c2d"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": true
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": true
+          },
+          {
+            "id": "versions_signed",
+            "ok": true
+          },
+          {
+            "id": "posture_drift",
+            "ok": true
+          },
+          {
+            "id": "checker_drift",
+            "ok": true
+          },
+          {
+            "id": "reader_drift",
+            "ok": true
+          }
+        ],
+        "verdict": "ADMITTED",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:00:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "7798ae81df22e4c2ef10c96d16435108054eb30f6a0a1b0b502d5017facd0629",
+        "signature": "3gkFKieklnVOeH-O1SJWvL3crOo1gDKHMgWwg8jvuXRUsF4ZU0lM4HANmivLvOw_rPE_5rp1TsWI2Xqi79sFDA"
+      },
+      "expect": "REJECTED"
+    },
+    {
+      "name": "checker hash is not the registered code",
+      "claim": {
+        "subject": {
+          "kind": "boundary-proof",
+          "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+        },
+        "predicate": "boundary.posture",
+        "value": true,
+        "evidence": [
+          {
+            "sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949"
+          },
+          {
+            "sha256": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181"
+          },
+          {
+            "sha256": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18"
+          }
+        ],
+        "inputs": {
+          "proof": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T10:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949",
+            "signature": "TFfgh0C6oIMP6Hy1MaF2hB0F9j4WiB4kiYaVSBigEI0dgE5VHaptnPvRp-ErZeHxPOM_rPVyWJ5LDlSmsandAQ"
+          },
+          "lock": {
+            "schema": "bloom-boundary-proof/1",
+            "tool": {
+              "name": "bloom-boundary",
+              "version": "vectors"
+            },
+            "issued_at": "2026-12-01T09:00:00Z",
+            "workspace": {
+              "root": "<REPO_ROOT>",
+              "git": null
+            },
+            "scope": {
+              "user_configs": false,
+              "sources": []
+            },
+            "policy": {
+              "path": null,
+              "sha256": null,
+              "block_at": "high",
+              "strict": false
+            },
+            "inventory": [],
+            "inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "controls": [],
+            "combos": [],
+            "findings": [],
+            "drift": null,
+            "intent": {
+              "hash": "d2d53b429221ae8a5bc3d713648582cf221cfc7e54d1fed50b8968618e23347e",
+              "agent_id": "vendor.sellers.example",
+              "source_uri": "file:cards/vendor.agent-card.json",
+              "public_key": "5jqpDIUY0s2-5j3XrmCjKUyUbbsJIrf1mp7v1tpFyds",
+              "endpoint": "https://vendor.sellers.example/a2a",
+              "constraints": {
+                "max_spend_usd": 0.06,
+                "max_latency_ms": 800,
+                "allowed_scopes": [
+                  "quote:read"
+                ]
+              },
+              "tools": [
+                {
+                  "name": "quote",
+                  "digest": "987631859565e9e11d57b0abce3af9baf316444d1a11ea05fec3630bc92d2c61",
+                  "scopes": [
+                    "quote:read"
+                  ]
+                }
+              ]
+            },
+            "gate": {
+              "result": "PASS",
+              "threshold": "high",
+              "drift_threshold": null,
+              "blocking": []
+            },
+            "network": {
+              "guard": "armed",
+              "calls": 0
+            },
+            "artifacts": [],
+            "signer": {
+              "kind": "key-file",
+              "label": "published test key (synthetic vectors)",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "checker": {
+              "name": "bloom-boundary",
+              "version": "vectors",
+              "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+            },
+            "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+            "signature": "fNroFIW4eFgREvamd5X1MdK9JEkG9r5TZcteDpGqod4Hsy9Fos7JczahTwyEWS1U12XPoFiisAFJZUtawRuhBQ"
+          },
+          "version_lock": {
+            "schema": "bloom-boundary-version-lock/1",
+            "lock": {
+              "digest": "2132a7acd7974dadb54e79b6db5f7016729a0d03b66d9b6533c996f0bca04181",
+              "signer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "readers": [
+              {
+                "id": "model-a",
+                "family": "family-a"
+              },
+              {
+                "id": "rules",
+                "family": "rules"
+              }
+            ],
+            "checkers": [
+              {
+                "name": "bloom-boundary",
+                "version": "vectors",
+                "sha256": "3542269b687123759f5ad3330046a04cc9724d5a9708f9d1c5e6eebf6fb3d287"
+              },
+              {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              }
+            ],
+            "issued_at": "2026-12-01T09:05:00Z",
+            "signer": {
+              "kind": "key-file",
+              "public_key": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc"
+            },
+            "digest": "cb2fe2bd7f71e6d45a57df03a3736371b145936f4efc57a74b7f8493fb748f18",
+            "signature": "7u3p4vcbf85JU2oywfpH_wVfzpNEHcRiyb4X3msW7ekZi9TPno_7jGjwrH_4s2lLihsqalgENBZlfQ19pyb5Bg"
+          },
+          "claims": [
+            {
+              "subject": {
+                "kind": "contract.text",
+                "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                "label": "synthetic-msa.txt"
+              },
+              "predicate": "contract.notice_period",
+              "value": {
+                "n": 60,
+                "unit": "days"
+              },
+              "evidence": [
+                {
+                  "sha256": "ad00bb3acb8cbc3d374b75233268dca7d00a164ed69d0cc2ddd0720676332041",
+                  "quote": "sixty (60) days prior to the end of the then-current term",
+                  "span": [
+                    335,
+                    392
+                  ]
+                }
+              ],
+              "readers": [
+                {
+                  "id": "rules",
+                  "family": "rules",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                },
+                {
+                  "id": "model-a",
+                  "family": "family-a",
+                  "value": {
+                    "n": 60,
+                    "unit": "days"
+                  }
+                }
+              ],
+              "checker": {
+                "name": "bloom.contract.renewal",
+                "version": "1.0.0",
+                "sha256": "6c7d0be56b25f021ca737c8574d94d7804d83e7922da2b7fdda54ff593a25e04"
+              },
+              "checks": [
+                {
+                  "id": "source_known",
+                  "ok": true
+                },
+                {
+                  "id": "quote_on_page",
+                  "ok": true
+                },
+                {
+                  "id": "value_from_quote",
+                  "ok": true
+                },
+                {
+                  "id": "derivation_replays",
+                  "ok": true
+                },
+                {
+                  "id": "clause_type",
+                  "ok": true
+                },
+                {
+                  "id": "cross_field",
+                  "ok": true
+                },
+                {
+                  "id": "agreement",
+                  "ok": true
+                }
+              ],
+              "verdict": "ADMITTED",
+              "tier": "reconciled",
+              "schema": "bloom-claim/1",
+              "issuer": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+              "at": "2026-12-16T12:00:00.000Z",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "90302401b79a72dc81ff48b8fe5691f017f0403116c53f01308363ebdebfe19c",
+              "signature": "rJ3474GGogxzLDSB8E7GGGYvq4Mm3rOF5onjof_dQYje3yWyHaQ3vJveel1xBvMspDLJ0QeIwcbvboTHLpK-CA"
+            }
+          ]
+        },
+        "checker": {
+          "name": "bloom.boundary.posture",
+          "version": "1.0.0",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "checks": [
+          {
+            "id": "lock_verifies",
+            "ok": true
+          },
+          {
+            "id": "proof_verifies",
+            "ok": true
+          },
+          {
+            "id": "binds_proof",
+            "ok": true
+          },
+          {
+            "id": "claims_sealed",
+            "ok": true
+          },
+          {
+            "id": "versions_signed",
+            "ok": true
+          },
+          {
+            "id": "posture_drift",
+            "ok": true
+          },
+          {
+            "id": "checker_drift",
+            "ok": true
+          },
+          {
+            "id": "reader_drift",
+            "ok": true
+          }
+        ],
+        "verdict": "ADMITTED",
+        "tier": "consistent",
+        "schema": "bloom-claim/1",
+        "issuer": "YEP2AkfBBVCh7C8OPYH6IjGRFvL53MqA0SaJvtlq-Wc",
+        "at": "2026-12-01T11:00:00.000Z",
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "adeb639875c81d8511f2561a6191cf4308bc78c2a49679f88486b0a59534dfe0",
+        "signature": "8ZyWFiWODFvHb6gxL8e5pCofzWDbd0p2nXCiEWf1-5Pvtd42pnUYtl32-KcgDnvS5raJp9taUAJrIZvkIrIqAw"
+      },
+      "expect": "REJECTED"
+    }
+  ],
+  "requirements": [
+    {
+      "name": "boundary.posture holds for the recheck proof",
+      "requirement": {
+        "predicate": "boundary.posture",
+        "subject_sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949",
+        "value": {
+          "eq": true
+        }
+      },
+      "expect": true
+    },
+    {
+      "name": "boundary.posture for the other posture is only held, never met",
+      "requirement": {
+        "predicate": "boundary.posture",
+        "subject_sha256": "819429ed76ef7a05f6449cba86f82ac7801ce7c608b160cc7648c903c6534872",
+        "value": {
+          "eq": true
+        }
+      },
+      "expect": false
+    },
+    {
+      "name": "a posture claim is consistent, not reconciled",
+      "requirement": {
+        "predicate": "boundary.posture",
+        "subject_sha256": "cef441d71ee5f1052647ba6f17dd19baf8074de71fe96346edd6b221e0de2949",
+        "min_tier": "reconciled"
+      },
+      "expect": false
+    }
+  ]
+}

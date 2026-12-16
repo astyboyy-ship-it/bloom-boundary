@@ -282,6 +282,13 @@ checker code `HELD:checker_drift`, a changed posture `HELD:posture_drift`, so `c
 only; tested against proofs made in the tests and the kernel's synthetic vectors, not against the live products'
 claims. Details: [docs/posture-claim.md](docs/posture-claim.md).
 
+## Conformance: one table, every claim vector
+
+`npm run conformance` (or `node scripts/conformance.ts`) runs, offline, every shared bloom-claim/1 vector the
+vendored kernel ships and Boundary's own vectors for its posture claim, and prints one PASS or FAIL row per case.
+It exits 0 only when no row failed. `node scripts/make-vectors.ts` remakes Boundary's vectors, which are synthetic.
+Details: [docs/conformance.md](docs/conformance.md).
+
 ## Mandates: three answers, read back in plain English, signed by the owner
 
 `mandate compile` turns the owner's answers to three questions (the walk-away price, the terms that must be kept,
@@ -335,9 +342,12 @@ src/engines/gate.ts       drives the Bloom Gate CLI in throwaway git repositorie
 src/engines/exchange.ts   loads Bloom Exchange's own modules from its checkout
 src/scenarios/            S1 to S6, and the synthetic fixtures
 src/report.ts             terminal, Markdown and JSON reports
-src/posture/              check, diff, packet, verify, keygen (no engine needed; see docs/posture.md)
+src/posture/              check, diff, packet, verify, keygen, and the posture claim (no engine needed; see docs/posture.md, docs/posture-claim.md)
 src/authority/            lease, witness, ledger, clear (no engine needed; see docs/authority.md)
 src/mandate/              mandate compile, show, sign, verify (no engine needed; see docs/mandate.md)
+src/conformance/          the conformance table and Boundary's vectors (see docs/conformance.md)
+vectors/                  Boundary's own claim vectors (synthetic; scripts/make-vectors.ts writes them)
+vendor/bloom-claim/       the bloom-claim/1 kernel, vendored byte-identical (PINNED.json)
 examples/                 a valid scenario file, a deliberately broken one, and an example policy
 test/                     unit, zero-network and end-to-end tests
 ```
