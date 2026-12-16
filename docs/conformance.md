@@ -34,8 +34,19 @@ pin row then fails and says to remake it. Remake it, and read the diff before co
 Everything in the vectors is synthetic: keys from published seeds (they protect nothing), hand-built proofs with an
 empty inventory, and the kernel's own vector claims. Nothing in them is a real workspace, model run or contract.
 
+## The scenarios (`--scenarios`, opt-in)
+
+`--scenarios` also runs the adversarial kit's plain run (`node bin/boundary.mjs`, S1 to S5 on the real engines) and
+adds one row per scenario. A scenario passes when none of its cases slipped, falsely blocked, mismatched or errored;
+a known gap is listed in the row, as the kit lists it. A kit that could not run at all (no Bloom Gate, say) is a
+FAIL row with its message: the scenarios were asked for.
+
+**S3 to S5 are skipped, not stubbed.** They run on Bloom Exchange's renewal-brief engine (`packages/scout`), which
+bloom-exchange's public `main` does not carry. Without it they are `SKIP` rows with the kit's reason, and the summary
+counts them as skipped, not passed. There is no stand-in for the engine: a stub would test the stub, not Bloom's
+engine, and its pass would mean nothing. With a checkout that has `packages/scout`, the same command runs them.
+
 ## What it does not show
 
 That another implementation of the Bloom Clearing Protocol is correct: it shows that this verifier reaches the same
-answers on these cases. The adversarial scenarios (S1 to S5) are the kit itself (`node bin/boundary.mjs`), not this
-table.
+answers on these cases.

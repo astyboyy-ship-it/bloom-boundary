@@ -1,7 +1,11 @@
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import * as K from "../../vendor/bloom-claim/src/bloom-claim.js";
 import { contractChecker } from "../../vendor/bloom-claim/src/contract-checks.js";
+import { FAILING, type Verdict } from "../model.ts";
 import { postureChecker } from "../posture/claim.ts";
 import { BOUNDARY_VECTORS, KERNEL_VECTORS, outcome, type BoundaryVectors } from "./vectors.ts";
 
@@ -73,8 +77,45 @@ function boundaryRows(file: string): Row[] {
   return rows;
 }
 
-export function runConformance(opts: { kernelVectors?: string; boundaryVectors?: string } = {}): Row[] {
-  return [...kernelRows(opts.kernelVectors ?? KERNEL_VECTORS), ...boundaryRows(opts.boundaryVectors ?? BOUNDARY_VECTORS)];
+const KIT_BIN = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "bin", "boundary.mjs");
+
+/**
+ * With --scenarios: the adversarial kit's plain run (S1 to S5 on the real engines), one row per scenario. A scenario
+ * passes when none of its cases slipped, falsely blocked, mismatched or errored; a known gap is listed, as the kit
+ * lists it. A scenario the kit could not run on this machine (S3 to S5 without Bloom Exchange's packages/scout) is
+ * SKIP with the kit's own reason: not run, so not passed, and there is no stub standing in for the engine. A kit that
+ * could not run at all is a FAIL row: the scenarios were asked for.
+ */
+function scenarioRows(env: NodeJS.ProcessEnv, kitBin: string): Row[] {
+  const S = "scenario";
+  const out = mkdtempSync(join(tmpdir(), "bb-conformance-kit-"));
+  rmSync(out, { recursive: true });
+  const r = spawnSync(process.execPath, [kitBin, "--json", "--out", out], { env, encoding: "utf8" });
+  rmSync(out, { recursive: true, force: true });
+  let report: { scenarios: { id: string; title: string; cases: { verdict: Verdict }[] }[]; skipped?: { id: string; title: string; reason: string }[] };
+  try {
+    report = JSON.parse(r.stdout);
+    if (!Array.isArray(report.scenarios)) throw new Error("no scenarios in the report");
+  } catch {
+    const why = (r.stderr || r.stdout || "").trim().split("\n")[0] || `exit ${String(r.status)}`;
+    return [{ suite: S, name: "the adversarial kit ran", expect: "ran", got: `did not run (exit ${String(r.status)})`, result: "FAIL", note: why }];
+  }
+  const rows: Row[] = report.scenarios.map((sc) => {
+    const bad = sc.cases.filter((c) => FAILING.has(c.verdict));
+    const gaps = sc.cases.filter((c) => c.verdict === "KNOWN_GAP").length;
+    const got = bad.length ? `${bad.length} of ${sc.cases.length} not as expected` : `as expected${gaps ? `, ${gaps} known gap listed` : ""}`;
+    return { suite: S, name: `${sc.id} ${sc.title}`, expect: "as expected", got, result: bad.length ? "FAIL" : "PASS", ...(bad.length && { note: `verdicts: ${bad.map((c) => c.verdict).join(", ")}` }) };
+  });
+  for (const sk of report.skipped ?? []) rows.push({ suite: S, name: `${sk.id} ${sk.title}`, expect: "as expected", got: "not run", result: "SKIP", note: sk.reason });
+  return rows;
+}
+
+export function runConformance(opts: { kernelVectors?: string; boundaryVectors?: string; scenarios?: boolean; env?: NodeJS.ProcessEnv; kitBin?: string } = {}): Row[] {
+  return [
+    ...kernelRows(opts.kernelVectors ?? KERNEL_VECTORS),
+    ...boundaryRows(opts.boundaryVectors ?? BOUNDARY_VECTORS),
+    ...(opts.scenarios ? scenarioRows(opts.env ?? process.env, opts.kitBin ?? KIT_BIN) : []),
+  ];
 }
 
 export function renderTable(rows: Row[]): string {

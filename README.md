@@ -52,7 +52,8 @@ node bin/boundary.mjs          # or: npm run boundary
 **S3-S5 and bloom-exchange's public `main`.** S3-S5 run on Bloom Exchange's renewal-brief engine
 (`packages/scout`), which bloom-exchange's public `main` does not carry yet. Without it, a plain run does S1 and S2
 and lists S3, S4 and S5 as `SKIPPED` with that reason (exit 0). Asking for them (`--only S3`) or passing a scenario
-file stops with exit 3 and says why. With a checkout that has `packages/scout`, set it up once. This installs its
+file stops with exit 3 and says why. There is deliberately no stand-in for the engine: a stub would test the stub,
+not Bloom's engine. With a checkout that has `packages/scout`, set it up once. This installs its
 dependencies (the only step that uses the network) and builds its core library; it writes only files that git
 ignores:
 
@@ -287,6 +288,8 @@ claims. Details: [docs/posture-claim.md](docs/posture-claim.md).
 `npm run conformance` (or `node scripts/conformance.ts`) runs, offline, every shared bloom-claim/1 vector the
 vendored kernel ships and Boundary's own vectors for its posture claim, and prints one PASS or FAIL row per case.
 It exits 0 only when no row failed. `node scripts/make-vectors.ts` remakes Boundary's vectors, which are synthetic.
+`--scenarios` adds a row per kit scenario; without `packages/scout`, S3 to S5 are `SKIP` rows (not run, not stubbed,
+not counted as passed).
 Details: [docs/conformance.md](docs/conformance.md).
 
 ## Mandates: three answers, read back in plain English, signed by the owner

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
@@ -72,4 +72,49 @@ test("a vendored kernel copy that differs from its pins fails, even though its o
   assert.equal(pinRow?.result, "FAIL");
   assert.match(pinRow?.got ?? "", /changed: README\.md/);
   assert.equal(rows.filter((x) => x.result === "FAIL").length, 1, "only the pin row fails: the vectors alone would not catch it");
+});
+
+// B5: S3 to S5 need Bloom Exchange's packages/scout, which its public main does not carry. They are not stubbed: a
+// stub would test the stub, not Bloom's engine. With --scenarios they are SKIP rows with the kit's reason.
+const fakeExchange = () => {
+  const dir = tmp();
+  mkdirSync(join(dir, "packages", "core", "src"), { recursive: true });
+  return dir;
+};
+const fakeKit = (body: string) => {
+  const file = join(tmp(), "kit.mjs");
+  writeFileSync(file, body);
+  return file;
+};
+const scenarioRowsOf = (kitBin: string) => runConformance({ scenarios: true, kitBin, env: { ...process.env, NODE_TEST_CONTEXT: "", NODE_OPTIONS: "" } }).filter((x) => x.suite === "scenario");
+
+test("--scenarios runs the kit: S1 and S2 pass on the real Gate engine, S3 to S5 are SKIP with the reason, never PASS", () => {
+  const r = spawnSync(process.execPath, [join(KIT, "scripts", "conformance.ts"), "--scenarios", "--json"], { cwd: KIT, env: { ...process.env, BLOOM_EXCHANGE_DIR: fakeExchange(), NODE_TEST_CONTEXT: "", NODE_OPTIONS: "" }, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  const rows = (JSON.parse(r.stdout) as { rows: { suite: string; name: string; result: string; note?: string }[] }).rows.filter((x) => x.suite === "scenario");
+  assert.deepEqual(rows.map((x) => `${x.name.split(" ")[0]} ${x.result}`), ["S1 PASS", "S2 PASS", "S3 SKIP", "S4 SKIP", "S5 SKIP"]);
+  for (const x of rows.slice(2)) assert.match(x.note ?? "", /has no packages\/scout/);
+  const text = spawnSync(process.execPath, [join(KIT, "scripts", "conformance.ts"), "--scenarios"], { cwd: KIT, env: { ...process.env, BLOOM_EXCHANGE_DIR: fakeExchange(), NODE_TEST_CONTEXT: "", NODE_OPTIONS: "" }, encoding: "utf8" }).stdout;
+  assert.match(text, /^SKIP {4}scenario {2}S3 .* not run\n {8}this Bloom Exchange checkout has no packages\/scout/m);
+  const m = /Conformance: (\d+) passed, 0 failed, 3 skipped \(not run, so not passed\), of (\d+)\./.exec(text);
+  assert.ok(m, text.slice(-300));
+  assert.equal(Number(m[1]) + 3, Number(m[2]), "a skipped scenario is not counted as passed");
+});
+
+test("a scenario with a case that slipped is a FAIL row, and a skipped one stays SKIP even when the rest pass", () => {
+  const report = { scenarios: [{ id: "S1", title: "one", cases: [{ verdict: "HELD" }, { verdict: "SLIPPED" }] }, { id: "S2", title: "two", cases: [{ verdict: "HELD" }, { verdict: "KNOWN_GAP" }] }], skipped: [{ id: "S3", title: "three", reason: "not here" }] };
+  const rows = scenarioRowsOf(fakeKit(`process.stdout.write(${JSON.stringify(JSON.stringify(report))}); process.exit(1);`));
+  assert.deepEqual(rows.map((x) => x.result), ["FAIL", "PASS", "SKIP"]);
+  assert.equal(rows[0].got, "1 of 2 not as expected");
+  assert.match(rows[0].note ?? "", /SLIPPED/);
+  assert.equal(rows[1].got, "as expected, 1 known gap listed");
+  assert.equal(rows[2].note, "not here");
+});
+
+test("a kit that cannot run at all is a FAIL row with its message, not an empty pass", () => {
+  const rows = scenarioRowsOf(fakeKit(`process.stderr.write("bloom-boundary: Bloom Gate was not found\\n  fix: clone it beside this kit\\n"); process.exit(3);`));
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].result, "FAIL");
+  assert.equal(rows[0].got, "did not run (exit 3)");
+  assert.equal(rows[0].note, "bloom-boundary: Bloom Gate was not found");
 });
