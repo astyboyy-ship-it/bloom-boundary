@@ -86,6 +86,19 @@ with other terms is `IDEMPOTENCY_CONFLICT`: refused, never replaced.
 `lease verify <lease> --trust <key> [--parent <file>] [--now <time>]` checks a lease offline: its integrity, its
 narrowing against the parent named, and its window.
 
+**Budget conservation (`--conserve-budget`, opt-in).** Narrowing caps each lease against its parent alone, so by
+default many small siblings may together hold more than the parent: six $0.05 leases under a $0.06 lock all issue.
+With `--conserve-budget`, `lease issue` counts every lease recorded in `--ledger` under the same parent, and refuses
+one that would take their caps past the parent's cap (`BUDGET_EXCEEDED`; nothing written). The count and the append
+happen under the ledger's one writer lock, so concurrent issuers cannot both fit the same room.
+- **Siblings:** under a lease, the leases naming it as parent; under a boundary proof, every lease under the same
+  lock, whether the lock itself or one of its re-checks was named, so alternating between them opens no second budget.
+- **What counts:** each distinct lease id once, expired or not (its cap was handed out, and a settlement under it
+  may still arrive). A lock with no cap has nothing to conserve. Sums are in micro-USD.
+- **One ledger per tree:** siblings are counted in the ledger given. `clear --conserve-budget --ledger <file>` walks
+  from the lease up to the lock, checks each level the same way, and says `LEASE_UNRECORDED` for a lease (or a lease
+  above it) that is not in that ledger, since its siblings could not be counted.
+
 ## The ledger
 
 `bloom-boundary-ledger/1`: one JSON object per line, each with `seq`, `prev` (the hash of the line before),
@@ -198,6 +211,8 @@ paying.
 | `LEASE_NOT_YET_VALID` | the lease, or an event it should cover, is before its not_before |
 | `STALE_EPOCH` | the lease was issued under an earlier epoch of the same lock |
 | `IDEMPOTENCY_CONFLICT` | two deliveries share an idempotency key but not a payload |
+| `BUDGET_EXCEEDED` | with --conserve-budget: the leases issued under one parent would together hold more than the parent's spend cap |
+| `LEASE_UNRECORDED` | with --conserve-budget: the lease, or a lease above it, is not in the ledger given, so its siblings cannot be counted |
 
 **Outputs.** `clear` always writes `clearing-decision.json` (`bloom-clearing-decision/1`) and
 `CLEARING_DECISION.md` to `--out`, including when the answer is no: a refusal is evidence too.

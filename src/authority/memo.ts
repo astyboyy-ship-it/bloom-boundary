@@ -18,6 +18,8 @@ const NEXT: Record<BlockerCode, string> = {
   LEASE_NOT_YET_VALID: "Too early. Decide again inside the lease's window.",
   STALE_EPOCH: "A newer lock epoch revoked this lease. Issue a lease under the lock in force.",
   IDEMPOTENCY_CONFLICT: "One reference, two payloads: a rail error or a double charge. Resolve it with the rail before paying.",
+  BUDGET_EXCEEDED: "More authority was handed out under one parent than it holds. Do not pay; revoke the extra leases (a new lock epoch) and issue within the cap.",
+  LEASE_UNRECORDED: "Give the ledger the leases were issued into, or issue the lease into it, then decide again.",
 };
 
 const s12 = (h: string | null) => (h ? `\`${h.slice(0, 12)}\`` : "-");

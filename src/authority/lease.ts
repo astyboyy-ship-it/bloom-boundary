@@ -198,3 +198,31 @@ export function againstLock(lease: Lease, lock: Bounds): Problem[] {
   }
   return narrowing(lock, lease).map((p) => ({ ...p, subject: `lease:${lease.lease_id} ${p.subject}` }));
 }
+
+/**
+ * Budget conservation across sibling leases (opt-in, `--conserve-budget`). Without it, each lease is capped only by
+ * its own parent's cap, so a holder could issue many small siblings that together hold far more than the parent. With
+ * it, every lease recorded under one parent counts against that parent's cap: the caps of its distinct lease ids,
+ * this request's included, may sum to at most the parent's cap. Sums are in micro-USD, never floats.
+ *
+ * Who is a sibling: under a lease, every lease naming that lease as parent. Under a boundary proof, every lease under
+ * the same lock, whichever proof of it (the lock itself or a re-check) was named as parent: otherwise alternating
+ * between the lock and its re-checks would split one budget into several.
+ *
+ * A sibling counts for as long as it is recorded, expired or not: its cap was handed out, and settlements under it can
+ * still arrive. A parent with no cap (a lock whose intent states none) has nothing to conserve. Siblings are counted
+ * in one ledger: issue every lease of a tree into the same ledger, and clear with that ledger.
+ */
+export const budgetKeyOf = (l: Pick<Lease, "parent" | "lock">): string => (l.parent?.schema === LEASE_SCHEMA ? `lease:${l.parent.digest}` : `lock:${l.lock?.digest}`);
+/** The budget key a parent hands down: a lease's own digest, or the lock a proof is (or re-checks). */
+export const parentBudgetKey = (parent: { schema: string; digest: string; bounds: Bounds }): string => (parent.schema === LEASE_SCHEMA ? `lease:${parent.digest}` : `lock:${parent.bounds.lock.digest}`);
+
+export function siblingBudgetProblems(parent: { key: string; max_spend_usd: number | null }, recorded: Lease[], child: { lease_id: string; max_spend_usd: number }, subject = "budget"): Problem[] {
+  if (parent.max_spend_usd === null) return [];
+  const caps = new Map<string, number>();
+  for (const l of recorded) if (budgetKeyOf(l) === parent.key) caps.set(l.lease_id, capMicro(l.max_spend_usd));
+  caps.set(child.lease_id, capMicro(child.max_spend_usd));
+  const total = [...caps.values()].reduce((a, b) => a + b, 0);
+  if (total <= capMicro(parent.max_spend_usd)) return [];
+  return [{ code: "BUDGET_EXCEEDED", subject, detail: `${caps.size} lease${caps.size > 1 ? "s" : ""} under ${parent.key.replace(/^(\w+:)([0-9a-f]{12})[0-9a-f]*$/, "$1$2")} would hold $${total / 1e6} together, over the parent's cap of ${usd(parent.max_spend_usd)}` }];
+}

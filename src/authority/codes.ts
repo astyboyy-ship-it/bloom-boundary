@@ -15,6 +15,8 @@ export const BLOCKERS = {
   LEASE_NOT_YET_VALID: "the lease, or an event it should cover, is before its not_before",
   STALE_EPOCH: "the lease was issued under an earlier epoch of the same lock",
   IDEMPOTENCY_CONFLICT: "two deliveries share an idempotency key but not a payload",
+  BUDGET_EXCEEDED: "with --conserve-budget: the leases issued under one parent would together hold more than the parent's spend cap",
+  LEASE_UNRECORDED: "with --conserve-budget: the lease, or a lease above it, is not in the ledger given, so its siblings cannot be counted",
 } as const;
 export type BlockerCode = keyof typeof BLOCKERS;
 

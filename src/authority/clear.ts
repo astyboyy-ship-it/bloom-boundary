@@ -5,7 +5,7 @@ import { agilityProblems, pinOf, type Pin } from "../agility.ts";
 import { HEX64, hashOf, isPublicKey, verifySignature } from "../posture/proof.ts";
 import { verifyProof } from "../posture/verify.ts";
 import type { BlockerCode, Problem, SETTLEMENT, STATUS } from "./codes.ts";
-import { againstLock, boundsOfProof, capMicro, instant, leaseIntegrity, lockDigestOf, micro, windowProblem, type Lease } from "./lease.ts";
+import { LEASE_SCHEMA, againstLock, boundsOfProof, budgetKeyOf, capMicro, instant, leaseIntegrity, lockDigestOf, micro, siblingBudgetProblems, windowProblem, type Lease } from "./lease.ts";
 import { idempotencyKey, readLedger, type LedgerRecord } from "./ledger.ts";
 import { correlate, keyOfStatement, parseStatement, type ChainFacts, type Kind, type Outcome } from "./witness.ts";
 
@@ -61,6 +61,8 @@ export type ClearInputs = {
   witnessPins?: ReadonlyMap<string, Pin>;
   require: Kind[];
   now: string;
+  /** Opt-in: the lease and every lease above it must be in the ledger, and no parent's leases may together pass its cap. */
+  conserveBudget?: boolean;
 };
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
@@ -142,6 +144,32 @@ export function decide(x: ClearInputs): Omit<Decision, "signer" | "digest" | "si
     }
   }
 
+  if (x.conserveBudget && lease && lock) {
+    // Walk up from the lease to the lock: at each level, the siblings recorded under that parent must fit its cap.
+    if (x.ledgerText === null) add("LEASE_UNRECORDED", `lease:${lease.lease_id}`, "--conserve-budget needs the --ledger the leases were issued into");
+    else if (!blockers.some((b) => b.subject === "ledger")) {
+      const leases = records.filter((r) => r.kind === "lease" && r.outcome === "RECORDED").map((r) => r.payload as unknown as Lease);
+      let cur: Lease = lease;
+      for (let depth = 0; depth < 64; depth++) {
+        if (!leases.some((l) => l.digest === cur.digest)) {
+          add("LEASE_UNRECORDED", `lease:${cur.lease_id}`, "it is not recorded in the ledger given, so its siblings cannot be counted");
+          break;
+        }
+        if (cur.parent.schema !== LEASE_SCHEMA) {
+          blockers.push(...siblingBudgetProblems({ key: budgetKeyOf(cur), max_spend_usd: lock.max_spend_usd }, leases, cur, `lease:${cur.lease_id}`));
+          break;
+        }
+        const up = leases.find((l) => l.digest === cur.parent.digest);
+        if (!up) {
+          add("LEASE_UNRECORDED", `lease:${cur.lease_id} parent`, `its parent lease ${cur.parent.digest.slice(0, 12)} is not recorded in the ledger given`);
+          break;
+        }
+        blockers.push(...siblingBudgetProblems({ key: budgetKeyOf(cur), max_spend_usd: up.max_spend_usd }, leases, cur, `lease:${cur.lease_id}`));
+        cur = up;
+      }
+    }
+  }
+
   const witnesses: Witness[] = [];
   const authority = lease ?? (lock ? { tools: lock.tools, allowed_scopes: lock.allowed_scopes, not_before: null, not_after: null } : null);
   // Witnesses are judged against a chain; with no intent, boundary or authority to judge them against, the blockers
@@ -185,7 +213,7 @@ export function decide(x: ClearInputs): Omit<Decision, "signer" | "digest" | "si
   const uniq = [...new Map(blockers.map((b) => [`${b.code} ${b.subject}`, b])).values()].sort((a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : a.subject < b.subject ? -1 : a.subject > b.subject ? 1 : 0));
   const status: Decision["status"] = uniq.some((b) => b.code === "CHAIN_BROKEN") ? "INVALID" : uniq.length ? "UNPROVEN" : "CLEARED";
   const require = [...new Set(x.require)].sort();
-  const inputs = { intent: docKey(safeJson(x.intentText)), boundary: docKey(x.boundary), attestation: docKey(x.attestation), lease: docKey(x.lease), ledger: x.ledgerText === null ? null : sha(x.ledgerText), trust: [...x.trust].sort(), gate_trust: [...x.gateTrust].sort(), witness_trust: [...x.witnessTrust].sort(), ...pinInputs(x), require, now: x.now };
+  const inputs = { intent: docKey(safeJson(x.intentText)), boundary: docKey(x.boundary), attestation: docKey(x.attestation), lease: docKey(x.lease), ledger: x.ledgerText === null ? null : sha(x.ledgerText), trust: [...x.trust].sort(), gate_trust: [...x.gateTrust].sort(), witness_trust: [...x.witnessTrust].sort(), ...pinInputs(x), require, now: x.now, ...(x.conserveBudget && { conserve_budget: true }) };
   return {
     schema: DECISION_SCHEMA,
     decision_key: idempotencyKey(DECISION_SCHEMA, inputs),

@@ -10,8 +10,8 @@ import { verifyProof } from "../posture/verify.ts";
 import { UsageError, parse } from "./args.ts";
 import { DECISION_DOMAIN, decide, type Decision } from "./clear.ts";
 import type { Problem } from "./codes.ts";
-import { LEASE_DOMAIN, LEASE_SCHEMA, RequestError, againstLock, boundsOfLease, boundsOfProof, instant, issueLease, issueProblems, leaseIntegrity, narrowing, parseLeaseRequest, windowProblem, type Bounds, type Lease } from "./lease.ts";
-import { LedgerBusy, LedgerError, appendEvents, atomicWrite, readLedger, readLedgerFile } from "./ledger.ts";
+import { LEASE_DOMAIN, LEASE_SCHEMA, RequestError, againstLock, boundsOfLease, boundsOfProof, instant, issueLease, issueProblems, leaseIntegrity, narrowing, parentBudgetKey, parseLeaseRequest, siblingBudgetProblems, windowProblem, type Bounds, type Lease } from "./lease.ts";
+import { LedgerBusy, LedgerError, appendEvents, appendEventsGuarded, atomicWrite, readLedger, readLedgerFile, type LedgerRecord } from "./ledger.ts";
 import { renderMemo } from "./memo.ts";
 import { ANCHORS, KINDS, MalformedError, WITNESS_DOMAIN, authentic, issuerPin, keyOfStatement, pinProblems, parseStatement, signStatement, trustProblem, type AnchorKind, type Kind, type Statement, type TrustProblem } from "./witness.ts";
 
@@ -22,7 +22,7 @@ type Io = { stdout: (s: string) => void; stderr: (s: string) => void; env: Recor
 export const AUTHORITY_USAGE = `bloom-boundary: authority handed down (leases), what the outside world saw (witnesses), and whether to pay (clear).
 
   bloom-boundary lease issue --parent <proof|lease> --trust <key> [--trust-pq <pin>] --request <request.json> --key <pem>
-                             [--pq-key <pem>] --ledger <file> --out <lease.json>
+                             [--pq-key <pem>] --ledger <file> --out <lease.json> [--conserve-budget]
   bloom-boundary lease verify <lease.json> --trust <key> [--trust-pq <pin>] [--parent <proof|lease>]
   bloom-boundary witness sign --kind <settlement|tool-receipt|check> --ref <id> --anchor <intent|lock|lease|attestation>:<hash>
                               --facts <facts.json> --observed-at <ISO time> --key <pem> [--pq-key <pem>] --out <statement.json>
@@ -33,6 +33,10 @@ export const AUTHORITY_USAGE = `bloom-boundary: authority handed down (leases), 
                        --gate-trust <key> [--gate-trust-pq <pin>] [--lease <lease.json>] [--ledger <file>]
                        [--witness-trust <key>]... [--witness-trust-pq <pin>]... [--require <settlement|tool-receipt|check>]...
                        [--key <pem>] [--pq-key <pem>] [--out <folder>] [--json]
+                       [--conserve-budget]
+
+--conserve-budget: the leases issued under one parent may together hold at most the parent's cap (issue refuses a
+lease that would pass it; clear counts the siblings recorded in --ledger). Without it, each lease is capped alone.
 
 Every command also takes --now <ISO time>, the only clock it reads (default: now, and the output records it).
 Post-quantum keys (bloom-boundary keygen --pq ML-DSA-65):
@@ -142,7 +146,15 @@ export async function authorityMain(argv: string[], io: Io): Promise<number> {
       const lease = issueLease(parent, req, signer);
       const text = `${JSON.stringify(lease, null, 2)}\n`;
       if (existsSync(at(out)) && readFileSync(at(out), "utf8") !== text) throw new UsageError(`${out} already holds another file: choose a new path`);
-      const [r] = appendEvents(ledger, [{ kind: "lease", payload: lease, onConflict: "refuse" }], f.now);
+      const event = { kind: "lease" as const, payload: lease, onConflict: "refuse" as const };
+      let r: ReturnType<typeof appendEvents>[number] | undefined;
+      if (f.conserveBudget) {
+        // The siblings are read and the lease appended under one writer lock, so two issuers cannot both fit the same room.
+        const recorded = (rs: LedgerRecord[]) => rs.filter((x) => x.kind === "lease" && x.outcome === "RECORDED").map((x) => x.payload as unknown as Lease);
+        const g = appendEventsGuarded(ledger, [event], f.now, (rs) => siblingBudgetProblems({ key: parentBudgetKey(parent), max_spend_usd: parent.bounds.max_spend_usd }, recorded(rs), req, `lease:${req.lease_id}`));
+        if (g.refused.length) return refuse("LEASE REFUSED", g.refused);
+        [r] = g.results;
+      } else [r] = appendEvents(ledger, [event], f.now);
       if (r?.outcome === "IDEMPOTENCY_CONFLICT") return refuse("LEASE REFUSED", [{ code: "IDEMPOTENCY_CONFLICT", subject: `lease:${req.lease_id}`, detail: `${req.lease_id} was already issued under this parent with other terms (ledger seq ${r.first?.seq})` }]);
       writeOwn(out, text);
       say(`LEASE ${r?.outcome === "RECORDED" ? "ISSUED" : "ALREADY ISSUED (DUPLICATE_IGNORED)"} ${lease.lease_id}: tools ${lease.tools.map((t) => t.name).join(", ") || "none"} · scopes ${lease.allowed_scopes.join(", ") || "none"} · cap $${lease.max_spend_usd} · ${lease.not_before} → ${lease.not_after} · epoch ${lease.epoch}`);
@@ -270,7 +282,7 @@ export async function authorityMain(argv: string[], io: Io): Promise<number> {
       const ledgerPath = f.one("ledger");
       if (ledgerPath && !existsSync(at(ledgerPath))) throw new UsageError(`--ledger ${ledgerPath} does not exist (witness add creates it)`);
       const boundaryPath = f.need("boundary");
-      const body = decide({ intentText: readFileSync(at(f.need("intent")), "utf8"), boundary: readJson(boundaryPath, "--boundary"), readBoundaryArtifact: beside(boundaryPath), attestation: readJson(f.need("attestation"), "--attestation"), lease: f.one("lease") ? readJson(f.need("lease"), "--lease") : null, ledgerText: ledgerPath ? readFileSync(at(ledgerPath), "utf8") : null, trust: f.keys("trust"), gateTrust: f.keys("gate-trust"), witnessTrust: f.keys("witness-trust"), trustPins: pinsOf(f, "trust"), gatePins: pinsOf(f, "gate-trust"), witnessPins: pinsOf(f, "witness-trust"), require, now: f.now });
+      const body = decide({ intentText: readFileSync(at(f.need("intent")), "utf8"), boundary: readJson(boundaryPath, "--boundary"), readBoundaryArtifact: beside(boundaryPath), attestation: readJson(f.need("attestation"), "--attestation"), lease: f.one("lease") ? readJson(f.need("lease"), "--lease") : null, ledgerText: ledgerPath ? readFileSync(at(ledgerPath), "utf8") : null, trust: f.keys("trust"), gateTrust: f.keys("gate-trust"), witnessTrust: f.keys("witness-trust"), trustPins: pinsOf(f, "trust"), gatePins: pinsOf(f, "gate-trust"), witnessPins: pinsOf(f, "witness-trust"), require, now: f.now, ...(f.conserveBudget && { conserveBudget: true }) });
       let decision: Decision = body;
       if (f.one("key")) {
         const signer = signerOf(f, DECISION_DOMAIN);

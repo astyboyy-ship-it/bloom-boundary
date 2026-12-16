@@ -14,9 +14,11 @@ export function parse(argv: string[]) {
   const flags = new Map<string, string[]>();
   const pos: string[] = [];
   let json = false;
+  let conserveBudget = false;
   for (let i = 0; i < argv.length; i++) {
     const t = argv[i] as string;
     if (t === "--json") json = true;
+    else if (t === "--conserve-budget") conserveBudget = true;
     else if (t.startsWith("--") && VALUED.includes(t.slice(2))) {
       const v = argv[++i];
       if (v === undefined || OPTION.test(v)) throw new UsageError(`${t} needs a value`);
@@ -37,5 +39,5 @@ export function parse(argv: string[]) {
   };
   const now = one("now") ?? new Date().toISOString();
   if (Number.isNaN(instant(now))) throw new UsageError("--now must be an ISO time in UTC, such as 2026-12-09T12:00:00Z");
-  return { pos, json, all, one, need, keys, now: new Date(instant(now)).toISOString() };
+  return { pos, json, conserveBudget, all, one, need, keys, now: new Date(instant(now)).toISOString() };
 }

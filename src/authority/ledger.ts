@@ -177,6 +177,17 @@ export function appendEvents(file: string, events: Event[], recordedAt: string):
   return withLock(file, () => appendLocked(file, events, recordedAt));
 }
 
+/**
+ * Like appendEvents, but `guard` sees the ledger as it stands, under the same writer lock, and may refuse: a check
+ * that reads the ledger and then writes it must not let two writers both pass on the same old state.
+ */
+export function appendEventsGuarded<T>(file: string, events: Event[], recordedAt: string, guard: (records: LedgerRecord[]) => T[]): { refused: T[]; results: EventResult[] } {
+  return withLock(file, () => {
+    const refused = guard(readLedgerFile(file).records);
+    return refused.length ? { refused, results: [] } : { refused, results: appendLocked(file, events, recordedAt) };
+  });
+}
+
 function appendLocked(file: string, events: Event[], recordedAt: string): EventResult[] {
   const { records, head, text } = readLedgerFile(file);
   const all = [...records];
