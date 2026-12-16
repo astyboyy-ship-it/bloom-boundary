@@ -17,6 +17,8 @@ export const BLOCKERS = {
   IDEMPOTENCY_CONFLICT: "two deliveries share an idempotency key but not a payload",
   BUDGET_EXCEEDED: "with --conserve-budget: the leases issued under one parent would together hold more than the parent's spend cap",
   LEASE_UNRECORDED: "with --conserve-budget: the lease, or a lease above it, is not in the ledger given, so its siblings cannot be counted",
+  CLAIM_MISSING: "with claim conditions: a required claim has no ADMITTED claim at the tier and value asked, bound to this chain where the requirement says so",
+  CLAIM_REJECTED: "with claim conditions: a claim given failed the kernel: bad seal, untrusted issuer, unregistered checker or code, or the re-run checker disagrees",
 } as const;
 export type BlockerCode = keyof typeof BLOCKERS;
 

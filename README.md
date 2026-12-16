@@ -265,6 +265,10 @@ On top of a locked boundary, without changing it:
 - **`clear`** decides whether to pay, from the chain, the lease, the ledger and an explicit clock. It writes a JSON
   decision (CLEARED, UNPROVEN or INVALID, with blocker codes) and a memo a person reads in thirty seconds.
 
+`decide()` can also require bloom-claim/1 claims as conditions of payment (an Exchange settlement certificate, a
+Gate PROVEN result), verified with the vendored kernel; built and tested against stub checkers from fixtures, not
+verified against the live Exchange or Gate checkers.
+
 No model is asked anything. Formats, rules and limits: [docs/authority.md](docs/authority.md). To see the whole
 chain run, from discovery to whether to pay, with ten attacks, use Bloom Scout's two demos; the clone commands
 are in its [TESTING.md](https://github.com/astyboyy-ship-it/bloom-scout/blob/main/TESTING.md).

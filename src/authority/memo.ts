@@ -20,6 +20,8 @@ const NEXT: Record<BlockerCode, string> = {
   IDEMPOTENCY_CONFLICT: "One reference, two payloads: a rail error or a double charge. Resolve it with the rail before paying.",
   BUDGET_EXCEEDED: "More authority was handed out under one parent than it holds. Do not pay; revoke the extra leases (a new lock epoch) and issue within the cap.",
   LEASE_UNRECORDED: "Give the ledger the leases were issued into, or issue the lease into it, then decide again.",
+  CLAIM_MISSING: "A condition of payment is not proven yet. Get the claim from the product that issues it, at the tier asked, then decide again.",
+  CLAIM_REJECTED: "A claim did not survive verification. Do not rely on it; ask its issuer for a fresh one, checked by code you have registered.",
 };
 
 const s12 = (h: string | null) => (h ? `\`${h.slice(0, 12)}\`` : "-");

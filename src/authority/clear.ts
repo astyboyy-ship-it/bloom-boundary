@@ -6,6 +6,7 @@ import { HEX64, hashOf, isPublicKey, verifySignature } from "../posture/proof.ts
 import { verifyProof } from "../posture/verify.ts";
 import type { BlockerCode, Problem, SETTLEMENT, STATUS } from "./codes.ts";
 import { LEASE_SCHEMA, againstLock, boundsOfProof, budgetKeyOf, capMicro, instant, leaseIntegrity, lockDigestOf, micro, siblingBudgetProblems, windowProblem, type Lease } from "./lease.ts";
+import { judgeConditions, type ClaimConditions, type ClaimsOutcome } from "./conditions.ts";
 import { idempotencyKey, readLedger, type LedgerRecord } from "./ledger.ts";
 import { correlate, keyOfStatement, parseStatement, type ChainFacts, type Kind, type Outcome } from "./witness.ts";
 
@@ -36,6 +37,8 @@ export type Decision = {
   require: Kind[];
   now: string;
   inspection: { mode: "zero-thought-deterministic"; inputs: string[] };
+  /** Only when claim conditions were given: what was required, each claim's kernel status, and the claims used. */
+  claims?: ClaimsOutcome;
   signer?: { kind: "key-file"; label: string; public_key: string };
   /** Crypto-agility (../agility.ts), on a signed decision. */
   algs?: string[];
@@ -63,6 +66,8 @@ export type ClearInputs = {
   now: string;
   /** Opt-in: the lease and every lease above it must be in the ledger, and no parent's leases may together pass its cap. */
   conserveBudget?: boolean;
+  /** Opt-in: bloom-claim/1 claims this payment requires, verified with the vendored kernel (./conditions.ts). */
+  claimConditions?: ClaimConditions;
 };
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
@@ -210,10 +215,18 @@ export function decide(x: ClearInputs): Omit<Decision, "signer" | "digest" | "si
     if (intact && !witnesses.some((w) => w.kind === k && w.outcome === "WITNESS_VERIFIED")) add("WITNESS_MISSING", k, `no verified ${k} anchors to this chain`);
   const settlement: Decision["settlement"] = !intact ? "UNVERIFIABLE" : settlements.length > verified.length || over ? "WITNESS_MISMATCH" : verified.length ? "CORRELATED_SETTLED" : x.require.includes("settlement") ? "WITNESS_MISSING" : "NOT_REQUIRED";
 
+  let claims: ClaimsOutcome | undefined;
+  if (x.claimConditions) {
+    const anchors = { attestation: "problem" in att ? null : att.digest, intent: intent?.hash ?? null, lock: proof ? lockDigestOf(proof) : null, boundary: proof?.digest ?? null, lease: lease?.digest ?? null };
+    const j = judgeConditions(x.claimConditions, anchors, x.now);
+    for (const p of j.problems) add(p.code === "CLAIM_REJECTED" ? "CLAIM_REJECTED" : "CLAIM_MISSING", p.subject, p.detail);
+    claims = j.outcome;
+  }
+
   const uniq = [...new Map(blockers.map((b) => [`${b.code} ${b.subject}`, b])).values()].sort((a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : a.subject < b.subject ? -1 : a.subject > b.subject ? 1 : 0));
   const status: Decision["status"] = uniq.some((b) => b.code === "CHAIN_BROKEN") ? "INVALID" : uniq.length ? "UNPROVEN" : "CLEARED";
   const require = [...new Set(x.require)].sort();
-  const inputs = { intent: docKey(safeJson(x.intentText)), boundary: docKey(x.boundary), attestation: docKey(x.attestation), lease: docKey(x.lease), ledger: x.ledgerText === null ? null : sha(x.ledgerText), trust: [...x.trust].sort(), gate_trust: [...x.gateTrust].sort(), witness_trust: [...x.witnessTrust].sort(), ...pinInputs(x), require, now: x.now, ...(x.conserveBudget && { conserve_budget: true }) };
+  const inputs = { intent: docKey(safeJson(x.intentText)), boundary: docKey(x.boundary), attestation: docKey(x.attestation), lease: docKey(x.lease), ledger: x.ledgerText === null ? null : sha(x.ledgerText), trust: [...x.trust].sort(), gate_trust: [...x.gateTrust].sort(), witness_trust: [...x.witnessTrust].sort(), ...pinInputs(x), require, now: x.now, ...(x.conserveBudget && { conserve_budget: true }), ...(x.claimConditions && { claims: { requirements: x.claimConditions.requirements, claims: (Array.isArray(x.claimConditions.claims) ? x.claimConditions.claims : []).map(docKey), checkers: [...x.claimConditions.checkers.values()].map((e) => `${e.name}@${e.version}:${e.sha256}`).sort(), trusted: [...(x.claimConditions.trustedIssuers ?? [])].sort() } }) };
   return {
     schema: DECISION_SCHEMA,
     decision_key: idempotencyKey(DECISION_SCHEMA, inputs),
@@ -230,7 +243,8 @@ export function decide(x: ClearInputs): Omit<Decision, "signer" | "digest" | "si
     }),
     require,
     now: x.now,
-    inspection: { mode: "zero-thought-deterministic", inputs: ["intent", "boundary-proof", "gate-attestation", "lease", "witness-ledger", "clock (--now)"] },
+    inspection: { mode: "zero-thought-deterministic", inputs: ["intent", "boundary-proof", "gate-attestation", "lease", "witness-ledger", "clock (--now)", ...(claims ? ["bloom-claims"] : [])] },
+    ...(claims && { claims }),
   };
 }
 

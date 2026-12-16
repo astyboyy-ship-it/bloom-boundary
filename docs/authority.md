@@ -183,6 +183,23 @@ not about this deal and is not counted: if a settlement is required, it is then 
 recomputes it from the recorded runs and says `STALE_PROOF` if a file changed after the proof. Run both before
 paying.
 
+**Claims as conditions of payment (opt-in, library only).** `decide()` takes `claimConditions`: requirements in
+bloom-claim/1 form, the claims offered, a checker registry, the checkers' context and the pinned claim issuers. Each
+claim is verified with the vendored kernel (`vendor/bloom-claim`), which re-runs its checker and rejects a claim
+whose recorded verdict the re-run does not reach; then the admitted claims must meet every requirement. Two
+conditions this was built for: an Exchange settlement certificate (`deal.within_mandates`) and a Gate PROVEN
+attestation (`tests.pass`). A requirement's `subject_sha256` may name this chain's own artifacts as `$attestation`,
+`$intent`, `$lock`, `$boundary` or `$lease`, so a genuine claim about some other change does not count.
+- a claim the kernel rejects (edited, unpinned issuer, unregistered checker, a verdict the re-run does not reach) is
+  `CLAIM_REJECTED`; no pinned issuer means every claim is rejected;
+- a requirement no admitted claim meets (absent, HELD, below its tier, about another subject, or malformed) is
+  `CLAIM_MISSING`.
+
+The decision then records what was required and which claims were used, and its key covers them. Without
+`claimConditions` the decision and its key are exactly as before. There is no `clear` flag for this yet. The tests
+use stub checkers built from synthetic fixtures (`test/claim-stubs.ts`): this is built and tested against fixtures,
+not verified against the live Exchange or Gate checkers, whose code this repo does not import.
+
 | Status | Meaning |
 |---|---|
 | `CLEARED` | every precondition holds and every required witness is verified for this chain |
@@ -213,6 +230,8 @@ paying.
 | `IDEMPOTENCY_CONFLICT` | two deliveries share an idempotency key but not a payload |
 | `BUDGET_EXCEEDED` | with --conserve-budget: the leases issued under one parent would together hold more than the parent's spend cap |
 | `LEASE_UNRECORDED` | with --conserve-budget: the lease, or a lease above it, is not in the ledger given, so its siblings cannot be counted |
+| `CLAIM_MISSING` | with claim conditions: a required claim has no ADMITTED claim at the tier and value asked, bound to this chain where the requirement says so |
+| `CLAIM_REJECTED` | with claim conditions: a claim given failed the kernel: bad seal, untrusted issuer, unregistered checker or code, or the re-run checker disagrees |
 
 **Outputs.** `clear` always writes `clearing-decision.json` (`bloom-clearing-decision/1`) and
 `CLEARING_DECISION.md` to `--out`, including when the answer is no: a refusal is evidence too.
