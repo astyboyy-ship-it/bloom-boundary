@@ -273,6 +273,15 @@ No model is asked anything. Formats, rules and limits: [docs/authority.md](docs/
 chain run, from discovery to whether to pay, with ten attacks, use Bloom Scout's two demos; the clone commands
 are in its [TESTING.md](https://github.com/astyboyy-ship-it/bloom-scout/blob/main/TESTING.md).
 
+## The posture claim: a changed model shows as drift
+
+`src/posture/claim.ts` makes Boundary a checker for the shared claim format (bloom-claim/1, vendored unchanged):
+`boundary.posture` holds when the current proof matches the signed lock and every reader (model) and checker (code)
+behind the deal's claims is pinned in a version lock the operator signed. A new model is `HELD:reader_drift`, other
+checker code `HELD:checker_drift`, a changed posture `HELD:posture_drift`, so `clear` does not pay on it. Library
+only; tested against proofs made in the tests and the kernel's synthetic vectors, not against the live products'
+claims. Details: [docs/posture-claim.md](docs/posture-claim.md).
+
 ## Mandates: three answers, read back in plain English, signed by the owner
 
 `mandate compile` turns the owner's answers to three questions (the walk-away price, the terms that must be kept,
