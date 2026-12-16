@@ -1,6 +1,7 @@
 import { makeFinding } from "./analyze.ts";
 import { GATING_ORDER, PROOF_SCHEMA, STATUS_ORDER, type Change, type Control, type Drift, type Entity, type Finding, type Proof } from "./model.ts";
-import { HEX64, hashOf, proofDigest, verifySignature } from "./proof.ts";
+import { agilityProblems, type Pin } from "../agility.ts";
+import { HEX64, hashOf, PROOF_DOMAIN, proofDigest, verifySignature } from "./proof.ts";
 
 /**
  * Drift against a baseline: an earlier `boundary-proof.json`. The baseline is checked before it is trusted: a
@@ -9,7 +10,7 @@ import { HEX64, hashOf, proofDigest, verifySignature } from "./proof.ts";
  */
 export class BaselineError extends Error {}
 
-export function readBaseline(text: string, trust: string[]): { proof: Proof; notes: string[] } {
+export function readBaseline(text: string, trust: string[], pins: ReadonlyMap<string, Pin> = new Map()): { proof: Proof; notes: string[] } {
   let doc: Proof;
   try {
     doc = JSON.parse(text) as Proof;
@@ -19,6 +20,8 @@ export function readBaseline(text: string, trust: string[]): { proof: Proof; not
   if (!doc || doc.schema !== PROOF_SCHEMA) throw new BaselineError(`the baseline is not a ${PROOF_SCHEMA} file (write one with bloom-boundary packet)`);
   if (typeof doc.digest !== "string" || !HEX64.test(doc.digest) || proofDigest(doc as unknown as Record<string, unknown>) !== doc.digest) throw new BaselineError("the baseline was altered: its content does not match its digest");
   if (!verifySignature(doc.signer?.public_key, doc.digest, doc.signature)) throw new BaselineError("the baseline's signature does not verify");
+  const agility = agilityProblems(doc as unknown as Record<string, unknown>, PROOF_DOMAIN, doc.digest, "optional", pins.get(doc.signer.public_key) ?? null);
+  if (agility.length) throw new BaselineError(`the baseline's signatures do not hold: ${agility.join("; ")}`);
   if (!Array.isArray(doc.inventory) || !Array.isArray(doc.controls) || !Array.isArray(doc.findings)) throw new BaselineError("the baseline has no inventory, controls or findings");
   const notes: string[] = [];
   if (trust.length && !trust.includes(doc.signer.public_key)) throw new BaselineError("the baseline was signed by a key that is not in --trust");

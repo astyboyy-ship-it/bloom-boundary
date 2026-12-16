@@ -1,4 +1,5 @@
 import type { IntentTool } from "../posture/model.ts";
+import { AGILITY_BODY_FIELDS, AGILITY_SEAL_FIELDS, agilityProblems, algFields, cosign, parsePin, type Pin } from "../agility.ts";
 import { HEX64, hashOf, isPublicKey, isSignature, verifySignature, type KeySigner } from "../posture/proof.ts";
 import type { BlockerCode } from "./codes.ts";
 import { instant, micro, usd, windowProblem } from "./lease.ts";
@@ -24,7 +25,7 @@ export type AnchorKind = (typeof ANCHORS)[number];
 export const MAY_ANCHOR: Record<Kind, AnchorKind[]> = { settlement: ["intent", "lease", "attestation"], "tool-receipt": ["lock", "lease"], check: ["attestation"] };
 
 export type Facts = { amount_usd: number; payee_key: string } | { tool: string; tool_digest: string; scopes: string[] } | { name: string; result: "pass" | "fail" };
-export type Statement = { schema: typeof WITNESS_SCHEMA; kind: Kind; ref: string; anchor: { kind: AnchorKind; hash: string }; observed_at: string; facts: Facts; issuer: { public_key: string }; digest: string; signature: string };
+export type Statement = { schema: typeof WITNESS_SCHEMA; kind: Kind; ref: string; anchor: { kind: AnchorKind; hash: string }; observed_at: string; facts: Facts; issuer: { public_key: string }; algs?: string[]; cosigner_keys?: string[]; checker?: { name: string; version: string; sha256: string }; digest: string; signature: string; cosignatures?: string[] };
 
 export class MalformedError extends Error {}
 
@@ -37,7 +38,7 @@ const only = (o: Record<string, unknown>, keys: string[], at: string) => {
 /** Strict: every field typed, no field unknown, so a statement means one thing. Signature not checked here. */
 export function parseStatement(v: unknown): Statement {
   if (!isObj(v) || v.schema !== WITNESS_SCHEMA) throw new MalformedError(`not a ${WITNESS_SCHEMA} statement`);
-  only(v, ["schema", "kind", "ref", "anchor", "observed_at", "facts", "issuer", "digest", "signature"], "$");
+  only(v, ["schema", "kind", "ref", "anchor", "observed_at", "facts", "issuer", "digest", "signature", ...AGILITY_BODY_FIELDS, ...AGILITY_SEAL_FIELDS], "$");
   if (!KINDS.includes(v.kind as Kind)) throw new MalformedError(`$.kind: one of ${KINDS.join(", ")}`);
   if (typeof v.ref !== "string" || !/^[\x21-\x7e]{1,200}$/.test(v.ref)) throw new MalformedError("$.ref: 1 to 200 printable characters, no spaces");
   const a = v.anchor;
@@ -63,18 +64,34 @@ export function parseStatement(v: unknown): Statement {
   return v as unknown as Statement;
 }
 
-/** The digest matches the content and the signature verifies under the issuer's own key. Who the issuer is, is trust's question. */
+/**
+ * The digest matches the content, the signature verifies under the issuer's own key, and any second (post-quantum)
+ * signature its algs list names verifies too; an unknown algorithm fails. Who the issuer is, is trust's question.
+ */
 export function authentic(st: Statement): boolean {
-  const { digest, signature, ...body } = st;
-  return hashOf(body) === digest && verifySignature(st.issuer.public_key, digest, signature, WITNESS_DOMAIN);
+  const { digest, signature, cosignatures: _cosignatures, ...body } = st;
+  return hashOf(body) === digest && verifySignature(st.issuer.public_key, digest, signature, WITNESS_DOMAIN) && agilityProblems(st as unknown as Record<string, unknown>, WITNESS_DOMAIN, digest).length === 0;
+}
+
+/**
+ * What fails when the issuer's post-quantum key is pinned (the counterparty's by its intent, another issuer's by
+ * --witness-trust-pq): the statement must name exactly that key in algs and cosigner_keys and cosign with it. An
+ * Ed25519-only statement from a pinned issuer is refused as a downgrade. Empty when no pin applies.
+ */
+export const pinProblems = (st: Statement, pin: Pin | null): string[] => (pin ? agilityProblems(st as unknown as Record<string, unknown>, WITNESS_DOMAIN, st.digest, "optional", pin) : []);
+
+/** The pin for this statement's issuer: the counterparty's from its intent (pq_pin), any other from the pins given. */
+export function issuerPin(st: Statement, witnessPins: ReadonlyMap<string, Pin>, counterparty: { key: string | null; pq_pin?: string | null }): Pin | null {
+  if (counterparty.key !== null && st.issuer.public_key === counterparty.key) return counterparty.pq_pin ? parsePin(counterparty.pq_pin) : null;
+  return witnessPins.get(st.issuer.public_key) ?? null;
 }
 
 export const keyOfStatement = (st: Statement): string => witnessKey(st.issuer.public_key, st.kind, st.ref);
 
-export function signStatement(body: Omit<Statement, "schema" | "issuer" | "digest" | "signature">, signer: KeySigner): Statement {
-  const b = { schema: WITNESS_SCHEMA, ...body, issuer: { public_key: signer.publicKey } };
+export function signStatement(body: Omit<Statement, "schema" | "issuer" | "digest" | "signature" | "algs" | "cosigner_keys" | "checker" | "cosignatures">, signer: KeySigner): Statement {
+  const b = { schema: WITNESS_SCHEMA, ...body, issuer: { public_key: signer.publicKey }, ...algFields(signer) };
   const digest = hashOf(b);
-  const st = { ...b, digest, signature: signer.sign(digest) } as Statement;
+  const st = { ...b, digest, signature: signer.sign(digest), ...cosign(signer, WITNESS_DOMAIN, digest) } as Statement;
   parseStatement(st);
   if (!authentic(st)) throw new Error("the statement's signature does not verify under the key it was made with; nothing was written");
   return st;
@@ -98,7 +115,11 @@ export function trustProblem(st: Statement, witnessTrust: string[], counterparty
 export type ChainFacts = {
   anchors: Record<AnchorKind, string | null>;
   counterpartyKey: string;
+  /** The counterparty's post-quantum pin from its intent (pq_pin), when it states one. */
+  counterpartyPin?: string | null;
   witnessTrust: string[];
+  /** --witness-trust-pq: the post-quantum key pinned for a witness issuer. */
+  witnessPins?: ReadonlyMap<string, Pin>;
   authority: { tools: IntentTool[]; allowed_scopes: string[]; not_before: string | null; not_after: string | null };
 };
 export type Outcome = "WITNESS_VERIFIED" | "NOT_THIS_CHAIN" | BlockerCode;
@@ -117,6 +138,8 @@ export function correlate(st: Statement, c: ChainFacts): Correlation {
   const t = trustProblem(st, c.witnessTrust, c.counterpartyKey);
   if (t === "self-witness") return { outcome: "WITNESS_UNTRUSTED", detail: `the counterparty signed this ${st.kind} itself: a ${st.kind} must come from an independent issuer` };
   if (t) return { outcome: "WITNESS_UNTRUSTED", detail: st.kind === "tool-receipt" ? "a tool receipt must be signed by the counterparty's own key" : "its issuer is not in --witness-trust" };
+  const pinned = pinProblems(st, issuerPin(st, c.witnessPins ?? new Map(), { key: c.counterpartyKey, pq_pin: c.counterpartyPin ?? null }));
+  if (pinned.length) return { outcome: "WITNESS_UNTRUSTED", detail: pinned.join("; ") };
   const w = windowProblem("event", c.authority, instant(st.observed_at));
   if (w) return { outcome: w.code, detail: `observed ${st.observed_at}: ${w.detail}` };
   if (st.kind === "settlement") {

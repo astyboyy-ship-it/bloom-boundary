@@ -6,7 +6,7 @@ import { instant } from "./lease.ts";
  * that reads like an option name ends a flag. Lists (keys, --require) may repeat or be comma-separated; paths never split.
  */
 export class UsageError extends Error {}
-const VALUED = ["parent", "trust", "request", "key", "ledger", "out", "now", "kind", "ref", "anchor", "facts", "observed-at", "witness-trust", "intent", "boundary", "attestation", "gate-trust", "lease", "require"];
+const VALUED = ["parent", "trust", "request", "key", "ledger", "out", "now", "kind", "ref", "anchor", "facts", "observed-at", "witness-trust", "intent", "boundary", "attestation", "gate-trust", "lease", "require", "trust-pq", "gate-trust-pq", "witness-trust-pq", "pq-key"];
 const LISTS = ["trust", "witness-trust", "gate-trust", "require"];
 const OPTION = /^--(?:[a-z][a-z-]*)?$/;
 

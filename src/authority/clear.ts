@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readIntent } from "../posture/intent.ts";
 import type { IntentLock, Proof } from "../posture/model.ts";
+import { agilityProblems, pinOf, type Pin } from "../agility.ts";
 import { HEX64, hashOf, isPublicKey, verifySignature } from "../posture/proof.ts";
 import { verifyProof } from "../posture/verify.ts";
 import type { BlockerCode, Problem, SETTLEMENT, STATUS } from "./codes.ts";
@@ -36,8 +37,13 @@ export type Decision = {
   now: string;
   inspection: { mode: "zero-thought-deterministic"; inputs: string[] };
   signer?: { kind: "key-file"; label: string; public_key: string };
+  /** Crypto-agility (../agility.ts), on a signed decision. */
+  algs?: string[];
+  cosigner_keys?: string[];
+  checker?: { name: string; version: string; sha256: string };
   digest?: string;
   signature?: string;
+  cosignatures?: string[];
 };
 export type ClearInputs = {
   intentText: string;
@@ -49,6 +55,10 @@ export type ClearInputs = {
   trust: string[];
   gateTrust: string[];
   witnessTrust: string[];
+  /** Post-quantum pins (--trust-pq, --gate-trust-pq, --witness-trust-pq), keyed by the Ed25519 key they belong to. */
+  trustPins?: ReadonlyMap<string, Pin>;
+  gatePins?: ReadonlyMap<string, Pin>;
+  witnessPins?: ReadonlyMap<string, Pin>;
   require: Kind[];
   now: string;
 };
@@ -64,12 +74,15 @@ const docKey = (v: unknown): string | null => {
 };
 
 /** A Gate attestation, checked as a signed record: integrity, a pinned signer, and the black-box chain it carries. */
-function attestationFacts(doc: unknown, trust: string[]): { problem: string } | { digest: string; signer: string; verdict: string; reasons: string[]; intent_hash: string; boundary_digest: string; final_tree: string } {
+function attestationFacts(doc: unknown, trust: string[], pins: ReadonlyMap<string, Pin>): { problem: string } | { digest: string; signer: string; verdict: string; reasons: string[]; intent_hash: string; boundary_digest: string; final_tree: string } {
   if (!isObj(doc) || doc.schema !== GATE_SCHEMA) return { problem: `not a ${GATE_SCHEMA} file` };
-  const { digest, signature, ...body } = doc;
+  const { digest, signature, cosignatures: _cosignatures, ...body } = doc;
   if (typeof digest !== "string" || !HEX64.test(digest) || hashOf(body) !== digest) return { problem: "its content does not match its digest: edited after signing" };
   const signer = isObj(doc.signer) ? doc.signer.public_key : null;
   if (!isPublicKey(signer) || !verifySignature(signer, digest, signature, GATE_DOMAIN)) return { problem: "its signature does not verify under its signer key and Gate's domain" };
+  // A Gate signer whose post-quantum key is pinned (--gate-trust-pq) must cosign with exactly that key.
+  const agility = agilityProblems(doc, GATE_DOMAIN, digest, "optional", pins.get(signer) ?? null);
+  if (agility.length) return { problem: `its signatures do not hold: ${agility.join("; ")}` };
   if (!trust.includes(signer)) return { problem: trust.length ? "signed by a key that is not in --gate-trust" : "its signer is not pinned: pass --gate-trust <public key>" };
   const c = doc.chain;
   if (!isObj(c) || !HEX64.test(String(c.intent_hash)) || !isObj(c.boundary) || !HEX64.test(String(c.boundary.digest))) return { problem: "it carries no black-box chain (gate attest --black-box)" };
@@ -87,7 +100,7 @@ export function decide(x: ClearInputs): Omit<Decision, "signer" | "digest" | "si
     add("CHAIN_BROKEN", "intent", e instanceof Error ? e.message : String(e));
   }
 
-  const v = verifyProof(x.boundary, x.trust, x.readBoundaryArtifact);
+  const v = verifyProof(x.boundary, x.trust, x.readBoundaryArtifact, x.trustPins);
   const proof = v.ok ? (x.boundary as Proof) : null;
   if (!proof) add("CHAIN_BROKEN", "boundary", v.problems.join("; "));
   else if (!proof.intent) add("CHAIN_BROKEN", "boundary", "the boundary proof is not locked to an intent (bloom-boundary packet --intent)");
@@ -96,7 +109,7 @@ export function decide(x: ClearInputs): Omit<Decision, "signer" | "digest" | "si
     if (proof.gate.result !== "PASS") add("BOUNDARY_BLOCKED", "boundary", `the boundary recorded BLOCKED: ${proof.gate.blocking.join(", ")}`);
   }
 
-  const att = attestationFacts(x.attestation, x.gateTrust);
+  const att = attestationFacts(x.attestation, x.gateTrust, x.gatePins ?? new Map());
   if ("problem" in att) add("CHAIN_BROKEN", "attestation", att.problem);
   else {
     if (intent && att.intent_hash !== intent.hash) add("INTENT_MISMATCH", "attestation", `the attestation chains intent ${att.intent_hash.slice(0, 12)}, not ${intent.hash.slice(0, 12)}`);
@@ -106,7 +119,9 @@ export function decide(x: ClearInputs): Omit<Decision, "signer" | "digest" | "si
 
   let lease: Lease | null = null;
   if (x.lease !== null) {
-    const p = leaseIntegrity(x.lease, x.trust);
+    // A lease signed by the lock's own signer must carry the post-quantum key the lock published for it.
+    const signer = isObj(x.lease) && isObj(x.lease.signer) ? x.lease.signer.public_key : null;
+    const p = leaseIntegrity(x.lease, x.trust, x.trustPins, proof && signer === proof.signer.public_key ? pinOf(proof) : null);
     if (p.length) blockers.push(...p);
     else lease = x.lease as Lease;
   }
@@ -133,7 +148,7 @@ export function decide(x: ClearInputs): Omit<Decision, "signer" | "digest" | "si
   // above already say why, and "missing" would only blur them.
   const evaluable = !!(intent && proof && authority);
   if (intent && proof && authority) {
-    const chain: ChainFacts = { anchors: { intent: intent.hash, lock: lockDigestOf(proof), lease: lease?.digest ?? null, attestation: "problem" in att ? null : att.digest }, counterpartyKey: intent.public_key, witnessTrust: x.witnessTrust, authority };
+    const chain: ChainFacts = { anchors: { intent: intent.hash, lock: lockDigestOf(proof), lease: lease?.digest ?? null, attestation: "problem" in att ? null : att.digest }, counterpartyKey: intent.public_key, counterpartyPin: intent.pq_pin ?? null, witnessTrust: x.witnessTrust, witnessPins: x.witnessPins, authority };
     for (const r of records.filter((y) => y.kind === "witness")) {
       let st;
       try {
@@ -170,7 +185,7 @@ export function decide(x: ClearInputs): Omit<Decision, "signer" | "digest" | "si
   const uniq = [...new Map(blockers.map((b) => [`${b.code} ${b.subject}`, b])).values()].sort((a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : a.subject < b.subject ? -1 : a.subject > b.subject ? 1 : 0));
   const status: Decision["status"] = uniq.some((b) => b.code === "CHAIN_BROKEN") ? "INVALID" : uniq.length ? "UNPROVEN" : "CLEARED";
   const require = [...new Set(x.require)].sort();
-  const inputs = { intent: docKey(safeJson(x.intentText)), boundary: docKey(x.boundary), attestation: docKey(x.attestation), lease: docKey(x.lease), ledger: x.ledgerText === null ? null : sha(x.ledgerText), trust: [...x.trust].sort(), gate_trust: [...x.gateTrust].sort(), witness_trust: [...x.witnessTrust].sort(), require, now: x.now };
+  const inputs = { intent: docKey(safeJson(x.intentText)), boundary: docKey(x.boundary), attestation: docKey(x.attestation), lease: docKey(x.lease), ledger: x.ledgerText === null ? null : sha(x.ledgerText), trust: [...x.trust].sort(), gate_trust: [...x.gateTrust].sort(), witness_trust: [...x.witnessTrust].sort(), ...pinInputs(x), require, now: x.now };
   return {
     schema: DECISION_SCHEMA,
     decision_key: idempotencyKey(DECISION_SCHEMA, inputs),
@@ -189,6 +204,14 @@ export function decide(x: ClearInputs): Omit<Decision, "signer" | "digest" | "si
     now: x.now,
     inspection: { mode: "zero-thought-deterministic", inputs: ["intent", "boundary-proof", "gate-attestation", "lease", "witness-ledger", "clock (--now)"] },
   };
+}
+
+/** The pins a decision was made under, part of its key only when given, so a decision without pins keeps its key. */
+function pinInputs(x: ClearInputs): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const [name, m] of [["trust_pq", x.trustPins], ["gate_trust_pq", x.gatePins], ["witness_trust_pq", x.witnessPins]] as const)
+    if (m && m.size) out[name] = [...m].map(([k, p]) => `${k}=${p.alg}:${p.publicKey}`).sort();
+  return out;
 }
 
 function safeJson(text: string): unknown {

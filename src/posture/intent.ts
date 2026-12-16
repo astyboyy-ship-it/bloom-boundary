@@ -2,6 +2,7 @@ import { makeFinding } from "./analyze.ts";
 import { driftFinding } from "./drift.ts";
 import type { Change, Finding, IntentLock } from "./model.ts";
 import { HEX64, hashOf, isPublicKey } from "./proof.ts";
+import { isPinText } from "../agility.ts";
 
 /**
  * The intent lock. `--intent <qualified-intent.json>` binds the boundary to one counterparty, as Bloom Scout
@@ -17,6 +18,9 @@ import { HEX64, hashOf, isPublicKey } from "./proof.ts";
  * - a different key, endpoint, agent, source or constraint is INTENT_MISMATCH (critical): not the counterparty that
  *   qualified, or not read from where it qualified.
  * Any lock also checks INTENT_SCOPE_VIOLATION (critical): a tool asking for a scope its own card does not allow.
+ *
+ * An intent may also state the counterparty's post-quantum key (`postQuantumPin`, ALG:key). The lock then carries it as
+ * `pq_pin`, and a tool receipt signed by the counterparty must cosign with that key; another pin is INTENT_MISMATCH.
  *
  * The intent's hash is recomputed here with the same canonical JSON as every Bloom digest, so a hand-edited intent
  * is refused before anything is compared. Anyone can recompute a hash, so what binds is the signed lock: an intent
@@ -46,6 +50,7 @@ export function readIntent(text: string): IntentLock {
   if (typeof doc.agentId !== "string" || typeof doc.sourceUri !== "string" || !(doc.endpoint === null || typeof doc.endpoint === "string") || !numOrNull(c.maxSpendUsd) || !numOrNull(c.maxLatencyMs) || !strings(c.allowedScopes) || !toolsOk || !unique)
     throw new IntentError("the intent is malformed (agentId, sourceUri, endpoint, constraints or tools)");
   if (!isPublicKey(doc.ed25519PublicKey)) throw new IntentError("the intent names no Ed25519 key: a boundary locks only to a counterparty whose signed card verified");
+  if (doc.postQuantumPin !== undefined && !isPinText(doc.postQuantumPin)) throw new IntentError("the intent's postQuantumPin is not a post-quantum pin (ALG:public-key)");
   return {
     hash: intentHash,
     agent_id: doc.agentId,
@@ -54,6 +59,7 @@ export function readIntent(text: string): IntentLock {
     endpoint: doc.endpoint as string | null,
     constraints: { max_spend_usd: c.maxSpendUsd as number | null, max_latency_ms: c.maxLatencyMs as number | null, allowed_scopes: [...(c.allowedScopes as string[])] },
     tools: (tools as { name: string; digest: string; scopes: string[] }[]).map((t) => ({ name: t.name, digest: t.digest, scopes: [...t.scopes] })),
+    ...(doc.postQuantumPin === undefined ? {} : { pq_pin: doc.postQuantumPin as string }),
   };
 }
 
@@ -74,7 +80,7 @@ export function intentDrift(locked: IntentLock, now: IntentLock): { changes: Cha
   const changes: Change[] = [];
   const findings: Finding[] = [];
   // The source is part of the intent hash, so a counterparty read from somewhere else is not the intent that was locked.
-  const differs: string[] = (["agent_id", "public_key", "endpoint", "source_uri"] as const).filter((k) => locked[k] !== now[k]);
+  const differs: string[] = (["agent_id", "public_key", "pq_pin", "endpoint", "source_uri"] as const).filter((k) => locked[k] !== now[k]);
   if (hashOf(locked.constraints) !== hashOf(now.constraints)) differs.push("constraints");
   if (differs.length)
     findings.push(makeFinding("INTENT_MISMATCH", "critical", subjectOf(locked), `This is not the counterparty the boundary was locked to: its ${differs.join(", ")} changed (intent ${now.hash.slice(0, 12)}, locked ${locked.hash.slice(0, 12)}).`, "Stop the session. Qualify the counterparty again and lock a new boundary to it.", { locked: locked.hash, now: now.hash, differs }));

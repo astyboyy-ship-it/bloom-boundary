@@ -1,4 +1,5 @@
 import { createHash, createPrivateKey, createPublicKey, generateKeyPairSync, sign, verify, type KeyObject } from "node:crypto";
+import type { Cosigner } from "../agility.ts";
 
 /**
  * Canonical JSON, digests and Ed25519 signatures, in the form the other Bloom artifacts already use: bloom-exchange
@@ -40,7 +41,11 @@ export const isSignature = (s: unknown): s is string => typeof s === "string" &&
 /** Every signature covers `domain + "\n" + digest`; each artifact type has its own domain (default: the proof's). */
 export const signingMessage = (digest: string, domain: string = PROOF_DOMAIN): string => `${domain}\n${digest}`;
 
-export type KeySigner = { publicKey: string; sign(digest: string): string };
+/** An Ed25519 signer bound to one domain, with an optional post-quantum cosigner (../agility.ts) beside it. */
+export type KeySigner = { publicKey: string; sign(digest: string): string; readonly cosigner?: Cosigner };
+
+/** The same Ed25519 signer, plus a cosigner whose signature every object it seals will also carry. */
+export const withCosigner = (signer: KeySigner, cosigner: Cosigner): KeySigner => ({ publicKey: signer.publicKey, sign: (d) => signer.sign(d), cosigner });
 
 const publicOf = (key: KeyObject): string => (createPublicKey(key).export({ format: "jwk" }) as { x: string }).x;
 
@@ -71,8 +76,8 @@ export function verifySignature(publicKey: unknown, digest: string, signature: u
   }
 }
 
-/** The digest a proof signs: everything but `digest` and `signature`. */
+/** The digest a proof signs: everything but `digest`, `signature` and any `cosignatures`. */
 export const proofDigest = (doc: Record<string, unknown>): string => {
-  const { digest: _d, signature: _s, ...body } = doc;
+  const { digest: _d, signature: _s, cosignatures: _c, ...body } = doc;
   return hashOf(body);
 };

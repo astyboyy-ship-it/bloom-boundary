@@ -13,7 +13,8 @@ import { LeakBlocked, assertClean } from "./firewall.ts";
 import { IntentError, intentDrift, intentFindings, readIntent } from "./intent.ts";
 import { POSTURE_SCHEMA, PROOF_SCHEMA, type Posture, type Proof } from "./model.ts";
 import { PolicyError, applyApprovals, parsePolicy, thresholdOf, type Policy } from "./policy.ts";
-import { canonicalize, hashOf, isPublicKey, newKeyPem, proofDigest, sha256Hex, signerFromPem, verifySignature } from "./proof.ts";
+import { agilityProblems, algFields, checkerOf, cosign, cosignerFromPem, cosignerMismatch, newCosigner, pinOf, pinText, pinsFromFlags, runtimeSupports, SECOND_ALGS, type Pin } from "../agility.ts";
+import { canonicalize, hashOf, isPublicKey, newKeyPem, PROOF_DOMAIN, proofDigest, sha256Hex, signerFromPem, verifySignature, withCosigner } from "./proof.ts";
 import { renderPacket, renderTerminal } from "./render.ts";
 import { verifyProof } from "./verify.ts";
 
@@ -30,10 +31,15 @@ export const POSTURE_USAGE = `bloom-boundary: the agent tool boundary of a works
 
   bloom-boundary check  [options]                    map tools, capabilities, toxic combinations and controls; gate
   bloom-boundary diff   --baseline <proof> [options]  the same, plus drift against a signed earlier proof
-  bloom-boundary packet --key <pem> [options]        the same, then write VENDOR_SECURITY_PACKET.md and a signed
+  bloom-boundary packet --key <pem> [--pq-key <pem>] [options]
+                                                     the same, then write VENDOR_SECURITY_PACKET.md and a signed
                                                      boundary-proof.json to --out (default ./bloom-security-packet)
-  bloom-boundary verify <proof> --trust <key>        offline: digest, signature, pinned signer, artifacts, verdict
-  bloom-boundary keygen --out <file.pem>             a new Ed25519 signing key (PKCS#8 PEM); prints its public key
+  bloom-boundary verify <proof> --trust <key> [--trust-pq <pin>]
+                                                     offline: digest, signature, pinned signer, artifacts, verdict
+  bloom-boundary keygen --out <file.pem> [--pq <ALG>]
+                                                     a new Ed25519 signing key (PKCS#8 PEM); prints its public key.
+                                                     --pq ML-DSA-65 (or another post-quantum algorithm) also writes
+                                                     <file.pem>.pq.pem and prints its pin (needs Node 24.7+)
 
 Options for check, diff and packet:
   --root <dir>          the workspace (default: the current folder)
@@ -43,6 +49,11 @@ Options for check, diff and packet:
   --strict              block at high severity and above (default: critical, or the policy's block_at)
   --baseline <proof>    compare with an earlier boundary-proof.json (its digest and signature must hold)
   --trust <key>         Ed25519 public key (base64url) the baseline or proof must be signed by (repeatable)
+  --trust-pq <pin>      the post-quantum key pinned for that signer, as ALG:key (with more than one --trust key,
+                        <ed25519 key>=ALG:key; repeatable). A pinned signer's baseline or proof must carry and
+                        cosign with that key; one signed with Ed25519 alone is refused as a downgrade
+  --pq-key <file.pem>   packet: also cosign with this post-quantum key (bloom-boundary keygen --pq); its algorithm is
+                        read from the key
   --intent <file>       lock the boundary to one counterparty: a bloom-agent-intent/1 record (scout-match discover
                         writes qualified-intent.json). With a locked --baseline, pass its current intent: an unpinned
                         tool is DRIFT_ADDED, another key or constraint INTENT_MISMATCH, an edited tool INTENT_TOOL_CHANGED
@@ -56,14 +67,14 @@ firewall before it is printed or written.
 Exit codes: 0 pass or verified, 1 blocked or not verified, 2 usage, policy or baseline error, 4 leak firewall.
 `;
 
-type Args = { cmd: Command; root: string; configs: string[]; policy?: string; includeUser: boolean; strict: boolean; baseline?: string; trust: string[]; json: boolean; now?: string; out?: string; key?: string; file?: string; intent?: string; epoch?: number };
+type Args = { cmd: Command; root: string; configs: string[]; policy?: string; includeUser: boolean; strict: boolean; baseline?: string; trust: string[]; trustPq: string[]; pins: Map<string, Pin>; json: boolean; now?: string; out?: string; key?: string; pqKey?: string; pq?: string; file?: string; intent?: string; epoch?: number };
 
 class UsageError extends Error {}
 class HelpRequested extends Error {}
 
 function parse(argv: string[]): Args {
   const cmd = argv[0] as Command;
-  const a: Args = { cmd, root: ".", configs: [], includeUser: false, strict: false, trust: [], json: false };
+  const a: Args = { cmd, root: ".", configs: [], includeUser: false, strict: false, trust: [], trustPq: [], pins: new Map(), json: false };
   // A value may begin with "--": one Ed25519 public key in about 4,096 does. Only a word that reads like an option
   // name (lowercase words and hyphens) or a bare "--" ends a flag.
   const value = (i: number, flag: string) => {
@@ -85,6 +96,9 @@ function parse(argv: string[]): Args {
     else if (t === "--now") a.now = value(i++, t);
     else if (t === "--out") a.out = value(i++, t);
     else if (t === "--key") a.key = value(i++, t);
+    else if (t === "--trust-pq") a.trustPq.push(value(i++, t));
+    else if (t === "--pq-key") a.pqKey = value(i++, t);
+    else if (t === "--pq") a.pq = value(i++, t);
     else if (t === "--intent") a.intent = value(i++, t);
     else if (t === "--epoch") {
       const v = value(i++, t);
@@ -94,6 +108,15 @@ function parse(argv: string[]): Args {
     else throw new UsageError(t.startsWith("-") ? `unknown option ${t}` : `unexpected argument "${t}"`);
   }
   for (const k of a.trust) if (!isPublicKey(k)) throw new UsageError(`--trust takes an Ed25519 public key (43 base64url characters), not "${k}"`);
+  try {
+    a.pins = pinsFromFlags(a.trustPq, a.trust);
+  } catch (e) {
+    throw new UsageError(e instanceof Error ? e.message : String(e));
+  }
+  if (a.trustPq.length && !["diff", "packet", "verify"].includes(cmd)) throw new UsageError("--trust-pq applies to diff, packet and verify");
+  if (a.pqKey && cmd !== "packet") throw new UsageError("--pq-key applies to packet, the command that signs");
+  if (a.pq !== undefined && cmd !== "keygen") throw new UsageError("--pq applies to keygen");
+  if (a.pq !== undefined && !SECOND_ALGS[a.pq]) throw new UsageError(`--pq takes a post-quantum algorithm: ${Object.keys(SECOND_ALGS).join(", ")}`);
   if (a.now !== undefined && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/.test(a.now)) throw new UsageError(`--now must be an ISO time in UTC, such as 2026-01-15T12:00:00Z`);
   if (cmd === "diff" && !a.baseline) throw new UsageError("diff needs --baseline <boundary-proof.json>");
   if (cmd === "packet" && !a.key) throw new UsageError("packet needs --key <file.pem> to sign the proof (bloom-boundary keygen --out <file.pem> makes one)");
@@ -193,7 +216,7 @@ export async function postureMain(argv: string[], io: Io): Promise<number> {
       } catch {
         throw new BaselineError(`${show(p)} cannot be read`);
       }
-      baseline = readBaseline(text, a.trust);
+      baseline = readBaseline(text, a.trust, a.pins);
     }
 
     // The counterparty lock: read and re-hashed before anything is compared. A locked baseline demands it.
@@ -285,17 +308,39 @@ export async function postureMain(argv: string[], io: Io): Promise<number> {
     } catch {
       throw new UsageError(`--key ${show(keyPath)} cannot be read`);
     }
-    const signer = signerFromPem(pem);
+    let signer = signerFromPem(pem);
+    if (a.pqKey) {
+      const pqPath = real(resolve(io.cwd, a.pqKey));
+      if (pqPath.startsWith(out + sep)) throw new UsageError("--pq-key is inside the --out folder: keep the signing key out of what you hand over");
+      let pqPem: string;
+      try {
+        pqPem = readFileSync(pqPath, "utf8");
+      } catch {
+        throw new UsageError(`--pq-key ${show(pqPath)} cannot be read`);
+      }
+      try {
+        signer = withCosigner(signer, cosignerFromPem(null, pqPem));
+      } catch (e) {
+        throw new UsageError(`--pq-key: ${e instanceof Error ? e.message : String(e)}`);
+      }
+    }
+    // A signer whose post-quantum key is already pinned (by --trust-pq, or by its own signed baseline) never signs without it.
+    const ownPin = a.pins.get(signer.publicKey) ?? (baseline && baseline.proof.signer.public_key === signer.publicKey ? pinOf(baseline.proof) : null);
+    const mismatch = cosignerMismatch(signer, ownPin);
+    if (mismatch) throw new UsageError(`${mismatch}; nothing was written`);
     const md = renderPacket(posture, signer.publicKey);
     const body: Omit<Proof, "digest" | "signature"> = {
       ...posture,
       schema: PROOF_SCHEMA,
       artifacts: [{ path: "VENDOR_SECURITY_PACKET.md", sha256: createHash("sha256").update(md, "utf8").digest("hex") }],
       signer: { kind: "key-file", label: "Ed25519 key file (--key)", public_key: signer.publicKey },
+      ...algFields(signer),
+      checker: checkerOf(),
     };
     const digest = proofDigest(body as Record<string, unknown>);
-    const proof: Proof = { ...body, digest, signature: signer.sign(digest) };
-    if (!verifySignature(proof.signer.public_key, digest, proof.signature)) throw new Error("the signature does not verify under the key it was made with; nothing was written");
+    const proof: Proof = { ...body, digest, signature: signer.sign(digest), ...cosign(signer, PROOF_DOMAIN, digest) };
+    if (!verifySignature(proof.signer.public_key, digest, proof.signature) || agilityProblems(proof as unknown as Record<string, unknown>, PROOF_DOMAIN, digest).length)
+      throw new Error("the signature does not verify under the key it was made with; nothing was written");
     const proofText = `${JSON.stringify(proof, null, 2)}\n`;
     const summary = a.json ? proofText : `${renderTerminal(posture, "packet")}Packet: ${show(out)}/VENDOR_SECURITY_PACKET.md and boundary-proof.json, signed by ${signer.publicKey}\nVerify: bloom-boundary verify ${show(out)}/boundary-proof.json --trust ${signer.publicKey}\n`;
     assertClean(
@@ -360,13 +405,18 @@ function verify(a: Args, io: Io): number {
     return 2;
   }
   const dir = dirname(file);
-  const r = verifyProof(doc, a.trust, (name) => {
-    try {
-      return readFileSync(join(dir, name));
-    } catch {
-      return null;
-    }
-  });
+  const r = verifyProof(
+    doc,
+    a.trust,
+    (name) => {
+      try {
+        return readFileSync(join(dir, name));
+      } catch {
+        return null;
+      }
+    },
+    a.pins,
+  );
   if (a.json) io.stdout(`${JSON.stringify(r, null, 2)}\n`);
   else {
     const L = [`bloom-boundary verify ${basename(file)}`];
@@ -380,6 +430,20 @@ function verify(a: Args, io: Io): number {
 
 function keygen(a: Args, io: Io): number {
   const out = resolve(io.cwd, a.out as string);
+  const pqOut = `${out}.pq.pem`;
+  // The post-quantum key is made first: on a runtime that cannot make it, nothing is written.
+  let pq: ReturnType<typeof newCosigner> | null = null;
+  if (a.pq !== undefined) {
+    if (!runtimeSupports(a.pq)) {
+      io.stderr(`bloom-boundary: this Node runtime (${process.version}) cannot make ${a.pq} keys (ML-DSA and SLH-DSA need Node 24.7+ on OpenSSL 3.5); nothing was written\n`);
+      return 2;
+    }
+    pq = newCosigner(a.pq);
+    if (existsSync(pqOut)) {
+      io.stderr("bloom-boundary: the post-quantum key file already exists; nothing was overwritten\n");
+      return 2;
+    }
+  }
   const { pem, publicKey } = newKeyPem();
   try {
     mkdirSync(dirname(out), { recursive: true });
@@ -388,6 +452,15 @@ function keygen(a: Args, io: Io): number {
     io.stderr(`bloom-boundary: ${(e as NodeJS.ErrnoException).code === "EEXIST" ? "the key file already exists; nothing was overwritten" : "the key file could not be written"}\n`);
     return 2;
   }
+  if (pq) {
+    try {
+      writeFileSync(pqOut, pq.pem, { mode: 0o600, flag: "wx" });
+    } catch {
+      io.stderr(`bloom-boundary: the post-quantum key file could not be written; the Ed25519 key was written to ${out}\n`);
+      return 2;
+    }
+  }
   io.stdout(`Wrote an Ed25519 signing key (PKCS#8 PEM). Keep it out of version control and out of any packet folder.\nPublic key (give this to whoever verifies, through a separate channel):\n${publicKey}\n`);
+  if (pq) io.stdout(`Wrote an ${pq.cosigner.alg} signing key (PKCS#8 PEM) to ${a.out}.pq.pem; sign with --key ${a.out} --pq-key ${a.out}.pq.pem.\nPost-quantum pin (verifiers pass it as --trust-pq):\n${pinText(pq.cosigner)}\n`);
   return 0;
 }

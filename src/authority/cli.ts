@@ -4,7 +4,8 @@ import { dirname, join, relative, resolve } from "node:path";
 import { LeakBlocked, assertClean } from "../posture/firewall.ts";
 import { readIntent } from "../posture/intent.ts";
 import { PROOF_SCHEMA, type Proof } from "../posture/model.ts";
-import { hashOf, signerFromPem, verifySignature } from "../posture/proof.ts";
+import { agilityProblems, algFields, checkerOf, cosign, cosignerFromPem, cosignerMismatch, pinOf, pinsFor, type Pin } from "../agility.ts";
+import { hashOf, signerFromPem, verifySignature, withCosigner, type KeySigner } from "../posture/proof.ts";
 import { verifyProof } from "../posture/verify.ts";
 import { UsageError, parse } from "./args.ts";
 import { DECISION_DOMAIN, decide, type Decision } from "./clear.ts";
@@ -12,7 +13,7 @@ import type { Problem } from "./codes.ts";
 import { LEASE_DOMAIN, LEASE_SCHEMA, RequestError, againstLock, boundsOfLease, boundsOfProof, instant, issueLease, issueProblems, leaseIntegrity, narrowing, parseLeaseRequest, windowProblem, type Bounds, type Lease } from "./lease.ts";
 import { LedgerBusy, LedgerError, appendEvents, atomicWrite, readLedger, readLedgerFile } from "./ledger.ts";
 import { renderMemo } from "./memo.ts";
-import { ANCHORS, KINDS, MalformedError, WITNESS_DOMAIN, authentic, keyOfStatement, parseStatement, signStatement, trustProblem, type AnchorKind, type Kind, type Statement, type TrustProblem } from "./witness.ts";
+import { ANCHORS, KINDS, MalformedError, WITNESS_DOMAIN, authentic, issuerPin, keyOfStatement, pinProblems, parseStatement, signStatement, trustProblem, type AnchorKind, type Kind, type Statement, type TrustProblem } from "./witness.ts";
 
 /** bloom-boundary lease | witness | ledger | clear. Exit codes: 0 done, 1 refused, blocked or not verified, 2 usage or input, 4 leak firewall. */
 export const AUTHORITY_COMMANDS = ["lease", "witness", "ledger", "clear"] as const;
@@ -20,17 +21,28 @@ type Io = { stdout: (s: string) => void; stderr: (s: string) => void; env: Recor
 
 export const AUTHORITY_USAGE = `bloom-boundary: authority handed down (leases), what the outside world saw (witnesses), and whether to pay (clear).
 
-  bloom-boundary lease issue --parent <proof|lease> --trust <key> --request <request.json> --key <pem> --ledger <file> --out <lease.json>
-  bloom-boundary lease verify <lease.json> --trust <key> [--parent <proof|lease>]
+  bloom-boundary lease issue --parent <proof|lease> --trust <key> [--trust-pq <pin>] --request <request.json> --key <pem>
+                             [--pq-key <pem>] --ledger <file> --out <lease.json>
+  bloom-boundary lease verify <lease.json> --trust <key> [--trust-pq <pin>] [--parent <proof|lease>]
   bloom-boundary witness sign --kind <settlement|tool-receipt|check> --ref <id> --anchor <intent|lock|lease|attestation>:<hash>
-                              --facts <facts.json> --observed-at <ISO time> --key <pem> --out <statement.json>
-  bloom-boundary witness add <statement.json>... --ledger <file> [--witness-trust <key>]... [--intent <intent.json>]
+                              --facts <facts.json> --observed-at <ISO time> --key <pem> [--pq-key <pem>] --out <statement.json>
+  bloom-boundary witness add <statement.json>... --ledger <file> [--witness-trust <key>]... [--witness-trust-pq <pin>]...
+                             [--intent <intent.json>]
   bloom-boundary ledger verify <file>
-  bloom-boundary clear --intent <intent.json> --boundary <proof> --trust <key> --attestation <gate-attestation.json>
-                       --gate-trust <key> [--lease <lease.json>] [--ledger <file>] [--witness-trust <key>]...
-                       [--require <settlement|tool-receipt|check>]... [--key <pem>] [--out <folder>] [--json]
+  bloom-boundary clear --intent <intent.json> --boundary <proof> --trust <key> [--trust-pq <pin>] --attestation <gate-attestation.json>
+                       --gate-trust <key> [--gate-trust-pq <pin>] [--lease <lease.json>] [--ledger <file>]
+                       [--witness-trust <key>]... [--witness-trust-pq <pin>]... [--require <settlement|tool-receipt|check>]...
+                       [--key <pem>] [--pq-key <pem>] [--out <folder>] [--json]
 
 Every command also takes --now <ISO time>, the only clock it reads (default: now, and the output records it).
+Post-quantum keys (bloom-boundary keygen --pq ML-DSA-65):
+  --pq-key <file.pem>        also cosign with this post-quantum key; its algorithm is read from the key
+  --trust-pq <pin>           the post-quantum key pinned for the --trust signer, as ALG:key (with more than one --trust
+                             key, <ed25519 key>=ALG:key; repeatable). --gate-trust-pq and --witness-trust-pq do the same
+                             for --gate-trust and --witness-trust. A pinned signer's object signed with Ed25519 alone, or
+                             with another post-quantum key, is refused as a downgrade
+  A lock or lease that carries its signer's post-quantum key pins that key for every lease the same Ed25519 key signs
+  under it, and an intent's postQuantumPin pins the counterparty's key for its tool receipts.
 Exit codes: 0 done (clear: CLEARED), 1 refused, blocked, UNPROVEN or INVALID, 2 usage or input error, 4 leak firewall.
 `;
 
@@ -56,20 +68,49 @@ export async function authorityMain(argv: string[], io: Io): Promise<number> {
       }
     };
     const shown = (p: string) => relative(io.cwd, at(p)).split("\\").join("/") || ".";
-    /** A parent of a lease: a locked, passing boundary proof or a lease, with its integrity checked. */
-    const parentOf = (p: string, trust: string[]): { schema: string; digest: string; bounds: Bounds; isLease: boolean; problems: Problem[] } => {
+    /** Post-quantum pins for a trust flag: --trust-pq for --trust, --gate-trust-pq for --gate-trust, and so on. */
+    const pinsOf = (f: ReturnType<typeof parse>, trustFlag: string): Map<string, Pin> => {
+      try {
+        return pinsFor(f.all(`${trustFlag}-pq`), f.keys(trustFlag), `--${trustFlag}-pq`, `--${trustFlag}`);
+      } catch (e) {
+        throw new UsageError(e instanceof Error ? e.message : String(e));
+      }
+    };
+    /** The --key signer, cosigning with --pq-key when given (its algorithm read from the key). */
+    const signerOf = (f: ReturnType<typeof parse>, domain: string): KeySigner => {
+      const signer = signerFromPem(readFileSync(at(f.need("key")), "utf8"), domain);
+      if (!f.one("pq-key")) return signer;
+      let pem: string;
+      try {
+        pem = readFileSync(at(f.need("pq-key")), "utf8");
+      } catch {
+        throw new UsageError(`--pq-key ${f.need("pq-key")} cannot be read`);
+      }
+      try {
+        return withCosigner(signer, cosignerFromPem(null, pem));
+      } catch (e) {
+        throw new UsageError(`--pq-key: ${e instanceof Error ? e.message : String(e)}`);
+      }
+    };
+    /**
+     * A parent of a lease: a locked, passing boundary proof or a lease, with its integrity checked. signer and pin: its
+     * Ed25519 signer and the post-quantum key it published for itself (null when it signed with Ed25519 alone).
+     */
+    const parentOf = (p: string, trust: string[], pins: ReadonlyMap<string, Pin>): { schema: string; digest: string; bounds: Bounds; isLease: boolean; problems: Problem[]; signer: string; pin: Pin | null } => {
       const doc = readJson(p, "--parent") as Record<string, unknown>;
+      const signer = String((doc?.signer as { public_key?: unknown } | undefined)?.public_key ?? "");
+      const pin = pinOf(doc);
       if (doc?.schema === LEASE_SCHEMA) {
-        const problems = leaseIntegrity(doc, trust).map((x) => ({ ...x, subject: "parent" }));
-        return problems.length ? { schema: LEASE_SCHEMA, digest: "", bounds: null as unknown as Bounds, isLease: true, problems } : { schema: LEASE_SCHEMA, digest: String(doc.digest), bounds: boundsOfLease(doc as unknown as Lease), isLease: true, problems };
+        const problems = leaseIntegrity(doc, trust, pins).map((x) => ({ ...x, subject: "parent" }));
+        return problems.length ? { schema: LEASE_SCHEMA, digest: "", bounds: null as unknown as Bounds, isLease: true, problems, signer, pin } : { schema: LEASE_SCHEMA, digest: String(doc.digest), bounds: boundsOfLease(doc as unknown as Lease), isLease: true, problems, signer, pin };
       }
       if (doc?.schema !== PROOF_SCHEMA) throw new UsageError("--parent must be a bloom-boundary proof (packet --intent) or a lease");
-      const v = verifyProof(doc, trust, beside(p));
+      const v = verifyProof(doc, trust, beside(p), pins);
       const proof = doc as unknown as Proof;
       const problems: Problem[] = v.ok ? [] : [{ code: "CHAIN_BROKEN", subject: "parent", detail: v.problems.join("; ") }];
       if (v.ok && !proof.intent) problems.push({ code: "CHAIN_BROKEN", subject: "parent", detail: "the proof is not locked to an intent (bloom-boundary packet --intent)" });
       if (v.ok && proof.gate.result !== "PASS") problems.push({ code: "BOUNDARY_BLOCKED", subject: "parent", detail: `a BLOCKED boundary delegates nothing: ${proof.gate.blocking.join(", ")}` });
-      return { schema: PROOF_SCHEMA, digest: proof.digest, bounds: problems.length ? (null as unknown as Bounds) : boundsOfProof(proof), isLease: false, problems };
+      return { schema: PROOF_SCHEMA, digest: proof.digest, bounds: problems.length ? (null as unknown as Bounds) : boundsOfProof(proof), isLease: false, problems, signer, pin };
     };
     const refuse = (verb: string, problems: Problem[], wrote = "; nothing was written") => {
       say(`${verb}: ${problems.map((p) => p.code).filter((c, i, xs) => xs.indexOf(c) === i).join(", ")}${wrote}`);
@@ -86,14 +127,19 @@ export async function authorityMain(argv: string[], io: Io): Promise<number> {
       const f = parse(rest);
       const trust = f.keys("trust");
       if (!trust.length) throw new UsageError("--trust <key> is required: the parent's signer must be pinned");
-      const parent = parentOf(f.need("parent"), trust);
+      const pins = pinsOf(f, "trust");
+      const parent = parentOf(f.need("parent"), trust, pins);
       const req = parseLeaseRequest(readJson(f.need("request"), "--request"));
       const ledger = at(f.need("ledger"));
       const out = f.need("out");
       if (parent.problems.length) return refuse("LEASE REFUSED", parent.problems);
       const problems = issueProblems(parent.bounds, parent.isLease, req, instant(f.now));
       if (problems.length) return refuse("LEASE REFUSED", problems);
-      const lease = issueLease(parent, req, signerFromPem(readFileSync(at(f.need("key")), "utf8"), LEASE_DOMAIN));
+      const signer = signerOf(f, LEASE_DOMAIN);
+      // An issuer whose post-quantum key is pinned (--trust-pq, or by the parent it signed itself) never signs without it.
+      const mismatch = cosignerMismatch(signer, pins.get(signer.publicKey) ?? (parent.signer === signer.publicKey ? parent.pin : null));
+      if (mismatch) throw new UsageError(`${mismatch}; nothing was written`);
+      const lease = issueLease(parent, req, signer);
       const text = `${JSON.stringify(lease, null, 2)}\n`;
       if (existsSync(at(out)) && readFileSync(at(out), "utf8") !== text) throw new UsageError(`${out} already holds another file: choose a new path`);
       const [r] = appendEvents(ledger, [{ kind: "lease", payload: lease, onConflict: "refuse" }], f.now);
@@ -109,10 +155,13 @@ export async function authorityMain(argv: string[], io: Io): Promise<number> {
       const file = f.pos[0] ?? (() => { throw new UsageError("lease verify needs the lease file"); })();
       const doc = readJson(file, "the lease");
       const trust = f.keys("trust");
-      const problems = leaseIntegrity(doc, trust);
+      const pins = pinsOf(f, "trust");
       const lease = doc as Lease;
-      if (!problems.length && f.one("parent")) {
-        const parent = parentOf(f.need("parent"), trust);
+      const parent = f.one("parent") ? parentOf(f.need("parent"), trust, pins) : null;
+      // A parent signed by the lease's own key, with that key's post-quantum key in its body, pins it for the lease.
+      const inherited = parent && !parent.problems.length && parent.signer === lease?.signer?.public_key ? parent.pin : null;
+      const problems = leaseIntegrity(doc, trust, pins, inherited);
+      if (!problems.length && parent) {
         problems.push(...parent.problems);
         if (!parent.problems.length) {
           // A lock: the lease must be under it (or it is STALE_EPOCH, or CHAIN_BROKEN) and inside its bounds. A lease: the very parent.
@@ -138,7 +187,7 @@ export async function authorityMain(argv: string[], io: Io): Promise<number> {
       if (!ANCHORS.includes(ak as AnchorKind)) throw new UsageError(`--anchor takes <${ANCHORS.join("|")}>:<64-hex hash>`);
       let st: Statement;
       try {
-        st = signStatement({ kind, ref: f.need("ref"), anchor: { kind: ak as AnchorKind, hash: String(hash) }, observed_at: f.need("observed-at"), facts: readJson(f.need("facts"), "--facts") as Statement["facts"] }, signerFromPem(readFileSync(at(f.need("key")), "utf8"), WITNESS_DOMAIN));
+        st = signStatement({ kind, ref: f.need("ref"), anchor: { kind: ak as AnchorKind, hash: String(hash) }, observed_at: f.need("observed-at"), facts: readJson(f.need("facts"), "--facts") as Statement["facts"] }, signerOf(f, WITNESS_DOMAIN));
       } catch (e) {
         if (e instanceof MalformedError) throw new UsageError(`the statement would be malformed: ${e.message}`);
         throw e;
@@ -152,10 +201,14 @@ export async function authorityMain(argv: string[], io: Io): Promise<number> {
       const f = parse(rest);
       if (!f.pos.length) throw new UsageError("witness add needs one or more statement files");
       const trust = f.keys("witness-trust");
+      const witnessPins = pinsOf(f, "witness-trust");
       let counterparty: string | null = null;
+      let counterpartyPin: string | null = null;
       if (f.one("intent")) {
         try {
-          counterparty = readIntent(readFileSync(at(f.need("intent")), "utf8")).public_key;
+          const lock = readIntent(readFileSync(at(f.need("intent")), "utf8"));
+          counterparty = lock.public_key;
+          counterpartyPin = lock.pq_pin ?? null;
         } catch (e) {
           throw new UsageError(`--intent: ${e instanceof Error ? e.message : String(e)}`);
         }
@@ -167,6 +220,8 @@ export async function authorityMain(argv: string[], io: Io): Promise<number> {
         "not-counterparty": () => "a tool receipt must be signed by the counterparty's own key (the one --intent names)",
         "needs-intent": () => "a tool receipt is trusted only from the counterparty's own key: pass --intent <intent.json>",
       };
+      // A pinned issuer (the counterparty by its intent's postQuantumPin, others by --witness-trust-pq) must cosign with that key.
+      const pinned = (st: Statement) => pinProblems(st, issuerPin(st, witnessPins, { key: counterparty, pq_pin: counterpartyPin }));
       const ledger = at(f.need("ledger"));
       const rows: { file: string; outcome: string; detail: string }[] = [];
       const events: { st: Statement; row: number }[] = [];
@@ -182,6 +237,7 @@ export async function authorityMain(argv: string[], io: Io): Promise<number> {
         const t = trustProblem(st, trust, counterparty);
         if (!authentic(st)) rows.push({ file, outcome: "WITNESS_UNTRUSTED", detail: `${label}: the signature does not verify under its issuer key` });
         else if (t) rows.push({ file, outcome: "WITNESS_UNTRUSTED", detail: `${label}: ${why[t](st)}` });
+        else if (pinned(st).length) rows.push({ file, outcome: "WITNESS_UNTRUSTED", detail: `${label}: ${pinned(st).join("; ")}` });
         else events.push({ st, row: rows.push({ file, outcome: "", detail: label }) - 1 });
       }
       const results = appendEvents(ledger, events.map((e) => ({ kind: "witness" as const, payload: e.st as unknown as Statement & { digest: string }, onConflict: "record" as const })), f.now);
@@ -210,17 +266,18 @@ export async function authorityMain(argv: string[], io: Io): Promise<number> {
       const f = parse([sub ?? "", ...rest].filter(Boolean));
       const require = f.all("require") as Kind[];
       for (const k of require) if (!KINDS.includes(k)) throw new UsageError(`--require takes ${KINDS.join(", ")}`);
+      if (f.one("pq-key") && !f.one("key")) throw new UsageError("--pq-key cosigns the decision: pass it with --key");
       const ledgerPath = f.one("ledger");
       if (ledgerPath && !existsSync(at(ledgerPath))) throw new UsageError(`--ledger ${ledgerPath} does not exist (witness add creates it)`);
       const boundaryPath = f.need("boundary");
-      const body = decide({ intentText: readFileSync(at(f.need("intent")), "utf8"), boundary: readJson(boundaryPath, "--boundary"), readBoundaryArtifact: beside(boundaryPath), attestation: readJson(f.need("attestation"), "--attestation"), lease: f.one("lease") ? readJson(f.need("lease"), "--lease") : null, ledgerText: ledgerPath ? readFileSync(at(ledgerPath), "utf8") : null, trust: f.keys("trust"), gateTrust: f.keys("gate-trust"), witnessTrust: f.keys("witness-trust"), require, now: f.now });
+      const body = decide({ intentText: readFileSync(at(f.need("intent")), "utf8"), boundary: readJson(boundaryPath, "--boundary"), readBoundaryArtifact: beside(boundaryPath), attestation: readJson(f.need("attestation"), "--attestation"), lease: f.one("lease") ? readJson(f.need("lease"), "--lease") : null, ledgerText: ledgerPath ? readFileSync(at(ledgerPath), "utf8") : null, trust: f.keys("trust"), gateTrust: f.keys("gate-trust"), witnessTrust: f.keys("witness-trust"), trustPins: pinsOf(f, "trust"), gatePins: pinsOf(f, "gate-trust"), witnessPins: pinsOf(f, "witness-trust"), require, now: f.now });
       let decision: Decision = body;
       if (f.one("key")) {
-        const signer = signerFromPem(readFileSync(at(f.need("key")), "utf8"), DECISION_DOMAIN);
-        const signed = { ...body, signer: { kind: "key-file" as const, label: "Ed25519 key file (--key)", public_key: signer.publicKey } };
+        const signer = signerOf(f, DECISION_DOMAIN);
+        const signed = { ...body, signer: { kind: "key-file" as const, label: "Ed25519 key file (--key)", public_key: signer.publicKey }, ...algFields(signer), checker: checkerOf() };
         const digest = hashOf(signed);
-        decision = { ...signed, digest, signature: signer.sign(digest) };
-        if (!verifySignature(signer.publicKey, digest, decision.signature, DECISION_DOMAIN)) throw new Error("the decision's signature does not verify; nothing was written");
+        decision = { ...signed, digest, signature: signer.sign(digest), ...cosign(signer, DECISION_DOMAIN, digest) };
+        if (!verifySignature(signer.publicKey, digest, decision.signature as string, DECISION_DOMAIN) || agilityProblems(decision as unknown as Record<string, unknown>, DECISION_DOMAIN, digest).length) throw new Error("the decision's signature does not verify; nothing was written");
       }
       const out = at(f.one("out") ?? "bloom-clearing-decision");
       if (existsSync(out) && (!statSync(out).isDirectory() || (readdirSync(out).length && !readdirSync(out).includes(".bloom-clearing-decision")))) throw new UsageError(`--out ${shown(out)} already holds other files: choose a new or empty folder`);
